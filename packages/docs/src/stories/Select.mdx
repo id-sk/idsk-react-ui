@@ -146,7 +146,7 @@ JavaScript (`vanilla.ts`) sa stará iba o triedu `idsk-select--empty` (placehold
   <label for="krajina" class="idsk-select__label">
     <span class="idsk-select__label-text">
       Krajina
-      <span class="idsk-select__label-not-required">(nepovinné pole)</span>
+      <span class="idsk-select__label-not-required">(nepovinné)</span>
     </span>
   </label>
   <div class="idsk-select__wrapper">
@@ -278,47 +278,6 @@ JavaScript (`vanilla.ts`) sa stará iba o triedu `idsk-select--empty` (placehold
     </span>
   </div>
   <span id="krajina-error-msg" class="idsk-select__error-description">Vyberte platnú krajinu</span>
-</div>
-```
-
-### Skupiny možností (`<optgroup>`)
-
-```html
-<div class="idsk-select-container" data-idsk="select">
-  <label for="mesto" class="idsk-select__label">
-    <span class="idsk-select__label-text">Mesto</span>
-  </label>
-  <div class="idsk-select__wrapper">
-    <select
-      id="mesto"
-      name="mesto"
-      class="idsk-select idsk-select--default idsk-select--lg idsk-select--empty"
-    >
-      <option value="" disabled selected>Vyberte mesto</option>
-      <optgroup label="Slovensko">
-        <option value="ba">Bratislava</option>
-        <option value="ke">Košice</option>
-      </optgroup>
-      <optgroup label="Česká republika">
-        <option value="prg">Praha</option>
-        <option value="brno">Brno</option>
-      </optgroup>
-    </select>
-    <span class="idsk-select__chevron" aria-hidden="true">
-      <svg
-        width="20"
-        height="20"
-        viewBox="0 0 25 25"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path
-          d="M17.2812 8.64062L12.5 13.4115L7.71875 8.64062L6.25 10.1094L12.5 16.3594L18.75 10.1094L17.2812 8.64062Z"
-          fill="currentColor"
-        />
-      </svg>
-    </span>
-  </div>
 </div>
 ```
 
