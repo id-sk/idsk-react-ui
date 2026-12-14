@@ -128,26 +128,26 @@ describe('Select', () => {
   });
 
   describe('Required / Optional Marking', () => {
-    it('required: asterisk span has aria-hidden="true"', () => {
-      render(<Select label="Krajina" required options={defaultOptions} />);
+    it('required by default: asterisk span has aria-hidden="true"', () => {
+      render(<Select label="Krajina" options={defaultOptions} />);
       expect(document.querySelector('.idsk-select__label-required')).toHaveAttribute(
         'aria-hidden',
         'true',
       );
     });
 
-    it('required: trigger is marked as required via aria-required', () => {
-      render(<Select label="Krajina" required options={defaultOptions} />);
+    it('required by default: trigger is marked as required via aria-required', () => {
+      render(<Select label="Krajina" options={defaultOptions} />);
       expect(screen.getByRole('combobox')).toBeRequired();
     });
 
-    it('optional: renders "(nepovinné pole)" text', () => {
-      render(<Select label="Krajina" options={defaultOptions} />);
-      expect(screen.getByText('(nepovinné pole)')).toBeInTheDocument();
+    it('optional (required={false}): renders "(nepovinné)" text', () => {
+      render(<Select label="Krajina" required={false} options={defaultOptions} />);
+      expect(screen.getByText('(nepovinné)')).toBeInTheDocument();
     });
 
-    it('optional: trigger is not marked as required', () => {
-      render(<Select label="Krajina" options={defaultOptions} />);
+    it('optional (required={false}): trigger is not marked as required', () => {
+      render(<Select label="Krajina" required={false} options={defaultOptions} />);
       expect(screen.getByRole('combobox')).not.toBeRequired();
     });
   });
@@ -201,9 +201,25 @@ describe('Select', () => {
   });
 
   describe('Error State', () => {
-    it('error variant adds idsk-select--error class', () => {
-      render(<Select variant="error" options={defaultOptions} />);
+    it('error variant adds idsk-select--error and idsk-select-container--error classes', () => {
+      const { container } = render(<Select variant="error" options={defaultOptions} />);
+      expect(container.firstChild).toHaveClass('idsk-select-container--error');
       expect(screen.getByRole('combobox')).toHaveClass('idsk-select--error');
+    });
+
+    it('providing errorDescription automatically activates error state', () => {
+      const { container } = render(
+        <Select errorDescription="Pole je povinné" options={defaultOptions} />,
+      );
+      expect(container.firstChild).toHaveClass('idsk-select-container--error');
+      expect(screen.getByRole('combobox')).toHaveClass('idsk-select--error');
+      expect(screen.getByText('Pole je povinné')).toBeInTheDocument();
+    });
+
+    it('does not enter error state when errorDescription is empty', () => {
+      const { container } = render(<Select errorDescription="" options={defaultOptions} />);
+      expect(container.firstChild).not.toHaveClass('idsk-select-container--error');
+      expect(screen.getByRole('combobox')).not.toHaveClass('idsk-select--error');
     });
 
     it('error variant sets aria-invalid="true"', () => {
@@ -234,11 +250,6 @@ describe('Select', () => {
         <Select variant="error" errorDescription="Pole je povinné" options={defaultOptions} />,
       );
       expect(screen.getByText('Pole je povinné')).toBeInTheDocument();
-    });
-
-    it('errorDescription not rendered in default state', () => {
-      render(<Select errorDescription="hidden" options={defaultOptions} />);
-      expect(screen.queryByText('hidden')).toBeNull();
     });
 
     it('trigger has aria-errormessage referencing error span id', () => {

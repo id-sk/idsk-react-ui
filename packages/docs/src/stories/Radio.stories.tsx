@@ -29,7 +29,7 @@ const meta = {
     },
     disabled: {
       control: 'boolean',
-      description: 'Či je radio button zakázaný',
+      description: 'Či je radio button neaktívny',
     },
     required: {
       control: 'boolean',
@@ -105,21 +105,6 @@ export const S_PomocnymTextom: Story = {
   },
 };
 
-export const S_Chybou: Story = {
-  name: 'S chybou',
-  args: {
-    label: 'Menovka',
-    errorMessage: 'Chybový text',
-  },
-  parameters: {
-    docs: {
-      description: {
-        story: 'Prop errorMessage zobrazí chybovú správu pod radio buttonom.',
-      },
-    },
-  },
-};
-
 export const Povinny: Story = {
   name: 'Povinný',
   args: {
@@ -136,7 +121,7 @@ export const Povinny: Story = {
 };
 
 export const Zakazany: Story = {
-  name: 'Zakázaný',
+  name: 'Neaktívny',
   args: {
     label: 'Menovka',
     disabled: true,
@@ -144,7 +129,7 @@ export const Zakazany: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Zakázaný (disabled) radio button.',
+        story: 'Neaktívny (disabled) radio button.',
       },
     },
   },
