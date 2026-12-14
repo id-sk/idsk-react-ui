@@ -28,6 +28,8 @@ export interface HeaderMenuDropdownItem {
   label: string;
   /** Keď je poskytnuté, položka sa vykresľuje ako značka `<a>`. */
   href?: string;
+  /** Označí položku v rozbaľovacom zozname ako aktuálne vybranú. */
+  active?: boolean;
   /** Volaný, keď je táto položka vybraná. */
   onClick?: () => void;
 }
@@ -115,6 +117,8 @@ const HeaderMenuItem = React.forwardRef<HTMLElement, HeaderMenuItemProps>(
                     key={key}
                     className="idsk-header-menu-item__panel-item"
                     asChild={!!item.href}
+                    aria-current={item.active ? 'page' : undefined}
+                    {...(item.active ? { 'data-selected': '' } : {})}
                     onSelect={() => item.onClick?.()}
                   >
                     {item.href ? <a href={item.href}>{item.label}</a> : <span>{item.label}</span>}

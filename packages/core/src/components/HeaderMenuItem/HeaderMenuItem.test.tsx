@@ -8,7 +8,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { HeaderMenuItem } from './HeaderMenuItem';
 
 const DROPDOWN_ITEMS = [
-  { label: 'Podstránka 1', href: '/sluzby/1' },
+  { label: 'Podstránka 1', href: '/sluzby/1', active: true },
   { label: 'Podstránka 2', href: '/sluzby/2' },
 ];
 
@@ -62,6 +62,26 @@ describe('HeaderMenuItem', () => {
 
       fireEvent.click(trigger);
       expect(trigger).toHaveAttribute('aria-expanded', 'false');
+    });
+  });
+
+  describe('dropdown variant — active item selection state', () => {
+    it('marks active dropdown item with data-selected and aria-current="page"', () => {
+      render(
+        <HeaderMenuItem variant="dropdown" dropdownItems={DROPDOWN_ITEMS}>
+          Sekcia
+        </HeaderMenuItem>,
+      );
+
+      fireEvent.click(screen.getByRole('button', { name: 'Sekcia' }));
+
+      const activeItem = screen.getByRole('menuitem', { name: 'Podstránka 1' });
+      const inactiveItem = screen.getByRole('menuitem', { name: 'Podstránka 2' });
+
+      expect(activeItem).toHaveAttribute('data-selected', '');
+      expect(activeItem).toHaveAttribute('aria-current', 'page');
+      expect(inactiveItem).not.toHaveAttribute('data-selected');
+      expect(inactiveItem).not.toHaveAttribute('aria-current');
     });
   });
 });
