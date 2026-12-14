@@ -12,11 +12,16 @@
   }
 
   .idsk-top-bar__bar-inner {
-    @apply flex w-full max-w-[1120px] items-center justify-between py-space-1;
+    @apply flex min-h-10 w-full max-w-[1120px] items-center justify-between gap-x-space-4 py-space-1 lg:gap-x-space-4 lg:px-space-2;
   }
 
   .idsk-top-bar__toggle-btn {
-    @apply justify-start text-left;
+    @apply min-w-0 justify-start text-left;
+
+    /* Zabezpečí, aby sa na mobile nezalomili 2 spany ako flex stĺpce, ale plynulo ako veta */
+    & .idsk-button__text {
+      @apply block leading-snug;
+    }
   }
 
   .idsk-top-bar__toggle-label--regular {
@@ -28,7 +33,7 @@
   }
 
   .idsk-top-bar__language-btn {
-    @apply shrink-0 ps-space-5;
+    @apply shrink-0;
   }
 
   .idsk-top-bar__panel[hidden] {
@@ -65,7 +70,7 @@
   }
 
   .idsk-top-bar__link {
-    @apply text-main-body text-text-link-inverted underline hover:text-text-link-inverted-hover;
+    @apply self-start text-main-body text-text-link-inverted underline hover:idsk-hover-underline-3;
   }
 
   @media (width <= 640px) {
