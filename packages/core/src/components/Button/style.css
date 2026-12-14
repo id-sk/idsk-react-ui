@@ -7,7 +7,6 @@
     @apply font-sans text-button;
     @apply transition-colors;
     @apply idsk-focus-outline idsk-hover-outline;
-    @apply idsk-hover-underline-2;
     @apply disabled:cursor-not-allowed disabled:hover:ring-0;
   }
 
@@ -102,7 +101,7 @@
 
   /* ========== TERTIARY ========== */
   .idsk-button--tertiary {
-    @apply bg-transparent text-primary-500 idsk-hover-underline-3 underline decoration-solid decoration-skip-ink-none;
+    @apply bg-transparent text-primary-500 underline decoration-solid decoration-1 decoration-skip-ink-none;
   }
 
   .idsk-button--tertiary:active {
@@ -139,7 +138,7 @@
 
   /* ========== TERTIARY NO PADDING ========== */
   .idsk-button--tertiary-nopadding {
-    @apply bg-transparent px-0 text-primary-500 underline decoration-solid decoration-2 decoration-skip-ink-none;
+    @apply bg-transparent px-0 text-primary-500 underline decoration-solid decoration-1 decoration-skip-ink-none;
   }
 
   .idsk-button--tertiary-nopadding:active {

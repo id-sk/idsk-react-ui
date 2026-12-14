@@ -134,12 +134,12 @@ export const PrimarySuccess = {
   },
 } satisfies Story;
 export const PrimaryDisabled = {
-  name: 'Primárne — zakázané',
+  name: 'Primárne — neaktívne',
   args: { variant: 'primary', disabled: true, children: 'Tlačidlo' },
   parameters: {
     docs: {
       description: {
-        story: 'Zakázaný stav primary tlačidla.',
+        story: 'Neaktívny stav primary tlačidla.',
       },
     },
   },
@@ -180,12 +180,12 @@ export const SecondarySuccess = {
   },
 } satisfies Story;
 export const SecondaryDisabled = {
-  name: 'Sekundárne — zakázané',
+  name: 'Sekundárne — neaktívne',
   args: { variant: 'secondary', disabled: true, children: 'Tlačidlo' },
   parameters: {
     docs: {
       description: {
-        story: 'Zakázaný stav secondary tlačidla.',
+        story: 'Neaktívny stav secondary tlačidla.',
       },
     },
   },
@@ -227,12 +227,12 @@ export const TertiarySuccess = {
   },
 } satisfies Story;
 export const TertiaryDisabled = {
-  name: 'Terciárne — zakázané',
+  name: 'Terciárne — neaktívne',
   args: { variant: 'tertiary', disabled: true, children: 'Tlačidlo' },
   parameters: {
     docs: {
       description: {
-        story: 'Zakázaný stav tertiary tlačidla.',
+        story: 'Neaktívny stav tertiary tlačidla.',
       },
     },
   },
