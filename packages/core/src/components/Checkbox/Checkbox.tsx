@@ -1,4 +1,4 @@
-import React, { useEffect, useId, useRef } from 'react';
+import React, { createContext, useContext, useEffect, useId, useRef } from 'react';
 import { cn } from '../../lib/utils';
 import { cva, type VariantProps } from 'class-variance-authority';
 import CheckIcon from '../../assets/icons/CheckIcon.tsx';
@@ -17,9 +17,10 @@ const checkboxVariants = cva('idsk-checkbox', {
   },
 });
 
+const CheckboxGroupContext = createContext(false);
+
 export interface CheckboxProps
-  extends
-    Omit<React.InputHTMLAttributes<HTMLInputElement>, 'size'>,
+  extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'size'>,
     VariantProps<typeof checkboxVariants> {
   ref?: React.Ref<HTMLInputElement>;
   label: React.ReactNode;
@@ -29,6 +30,7 @@ export interface CheckboxProps
   labelClassName?: string;
   tooltip?: TooltipProps;
   indeterminate?: boolean;
+  optional?: boolean;
 }
 
 function Checkbox({
@@ -37,6 +39,7 @@ function Checkbox({
   hint,
   errorMessage,
   required,
+  optional = true,
   className,
   containerClassName,
   labelClassName,
@@ -52,8 +55,13 @@ function Checkbox({
   const hintId = `${checkboxId}-hint`;
   const errorId = `${checkboxId}-error`;
   const internalRef = useRef<HTMLInputElement>(null);
+  const isInsideGroup = useContext(CheckboxGroupContext);
 
-  // Synchronize indeterminate state
+  // Mimo skupiny je predvolene povinný (required = true),
+  // vnútri skupiny rešpektuje len explicitne zadaný prop `required`
+  const isRequired = required ?? !isInsideGroup;
+  const showOptional = !isRequired && !isInsideGroup && optional;
+
   useEffect(() => {
     const element = internalRef.current;
     if (element) {
@@ -61,13 +69,12 @@ function Checkbox({
     }
   }, [indeterminate]);
 
-  // Merge refs
-  const setRefs = (node: HTMLInputElement) => {
-    (internalRef as React.MutableRefObject<HTMLInputElement | null>).current = node;
+  const setRefs = (node: HTMLInputElement | null) => {
+    internalRef.current = node;
     if (typeof ref === 'function') {
       ref(node);
     } else if (ref) {
-      (ref as React.MutableRefObject<HTMLInputElement | null>).current = node;
+      ref.current = node;
     }
   };
 
@@ -76,42 +83,58 @@ function Checkbox({
     .join(' ');
 
   return (
-    <div className={cn(checkboxVariants({ size }), containerClassName)}>
-      <input
-        {...props}
-        ref={setRefs}
-        type="checkbox"
-        id={checkboxId}
-        required={required}
-        checked={checked}
-        aria-invalid={errorMessage ? 'true' : undefined}
-        aria-describedby={ariaDescribedBy || undefined}
-        aria-errormessage={errorMessage ? errorId : undefined}
-        className={cn('idsk-checkbox__input', className)}
-      />
-      <label htmlFor={checkboxId} className={cn('idsk-checkbox__label', labelClassName)}>
-        {label}
-        {required && (
-          <span aria-hidden="true" className="idsk-checkbox__required">
-            *
-          </span>
-        )}
-        {tooltip && <Tooltip {...tooltip} />}
-      </label>
-      <span aria-hidden="true" className="idsk-checkbox__indicator idsk-checkbox__indicator--check">
-        <CheckIcon size={size === 'sm' ? 16 : 25} />
-      </span>
-      <span
-        aria-hidden="true"
-        className="idsk-checkbox__indicator idsk-checkbox__indicator--indeterminate"
-      >
-        <RemoveIcon size={size === 'sm' ? 16 : 25} />
-      </span>
-      {hint && (
-        <div id={hintId} className="idsk-checkbox__hint">
-          {hint}
-        </div>
+    <div
+      className={cn(
+        'idsk-checkbox-field',
+        errorMessage && !isInsideGroup && 'idsk-checkbox-field--error',
+        containerClassName,
       )}
+    >
+      <div className={cn(checkboxVariants({ size }))}>
+        <input
+          {...props}
+          ref={setRefs}
+          type="checkbox"
+          id={checkboxId}
+          required={isRequired}
+          checked={checked}
+          aria-invalid={errorMessage ? 'true' : undefined}
+          aria-describedby={ariaDescribedBy || undefined}
+          aria-errormessage={errorMessage ? errorId : undefined}
+          className={cn('idsk-checkbox__input', className)}
+        />
+
+        <div className="idsk-checkbox__label-wrapper">
+          <label htmlFor={checkboxId} className={cn('idsk-checkbox__label', labelClassName)}>
+            <span>{label}</span>
+            {isRequired ? (
+              <span aria-hidden="true" className="idsk-checkbox__required">
+                *
+              </span>
+            ) : (
+              showOptional && <span className="idsk-checkbox__optional">(nepovinné)</span>
+            )}
+          </label>
+          {tooltip && <Tooltip {...tooltip} />}
+        </div>
+
+        <span aria-hidden="true" className="idsk-checkbox__indicator idsk-checkbox__indicator--check">
+          <CheckIcon size={size === 'sm' ? 16 : 25} />
+        </span>
+        <span
+          aria-hidden="true"
+          className="idsk-checkbox__indicator idsk-checkbox__indicator--indeterminate"
+        >
+          <RemoveIcon size={size === 'sm' ? 16 : 25} />
+        </span>
+
+        {hint && (
+          <div id={hintId} className="idsk-checkbox__hint">
+            {hint}
+          </div>
+        )}
+      </div>
+
       {errorMessage && (
         <div id={errorId} className="idsk-checkbox__error-message" role="alert">
           {errorMessage}
@@ -128,6 +151,7 @@ export interface CheckboxGroupProps {
   children: React.ReactNode;
   className?: string;
   required?: boolean;
+  optional?: boolean;
   tooltip?: TooltipProps;
 }
 
@@ -137,45 +161,59 @@ const CheckboxGroup: React.FC<CheckboxGroupProps> = ({
   errorMessage,
   children,
   className,
-  required,
+  required = true,
+  optional = true,
   tooltip,
 }) => {
   const generatedId = useId();
   const hintId = `${generatedId}-hint`;
   const errorId = `${generatedId}-error`;
 
-  const ariaDescribedBy = hint ? hintId : undefined;
-
   return (
-    <fieldset
-      className={cn('idsk-checkbox-group', className)}
-      aria-invalid={errorMessage ? 'true' : undefined}
-      aria-describedby={ariaDescribedBy}
-      aria-errormessage={errorMessage ? errorId : undefined}
+    <div
+      className={cn(
+        'idsk-checkbox-group-field',
+        errorMessage && 'idsk-checkbox-group-field--error',
+        className,
+      )}
     >
-      <legend className="idsk-checkbox-group__legend">
-        <span className="idsk-checkbox-group__legend-content">
-          {legend}
-          {required && (
-            <span aria-hidden="true" className="idsk-checkbox__required">
-              *
-            </span>
-          )}
-          {tooltip && <Tooltip {...tooltip} />}
-        </span>
-      </legend>
-      {hint && (
-        <div id={hintId} className="idsk-checkbox-group__hint">
-          {hint}
-        </div>
-      )}
-      {errorMessage && (
-        <div id={errorId} className="idsk-checkbox-group__error-message" role="alert">
-          {errorMessage}
-        </div>
-      )}
-      <div className="idsk-checkbox-group__items">{children}</div>
-    </fieldset>
+      <fieldset
+        className="idsk-checkbox-group"
+        aria-invalid={errorMessage ? 'true' : undefined}
+        aria-describedby={hint ? hintId : undefined}
+        aria-errormessage={errorMessage ? errorId : undefined}
+      >
+        <legend className="idsk-checkbox-group__legend">
+          <span className="idsk-checkbox-group__legend-content">
+            {legend}
+            {required ? (
+              <span aria-hidden="true" className="idsk-checkbox__required">
+                *
+              </span>
+            ) : (
+              optional && <span className="idsk-checkbox__optional">(nepovinné)</span>
+            )}
+            {tooltip && <Tooltip {...tooltip} />}
+          </span>
+        </legend>
+
+        {hint && (
+          <div id={hintId} className="idsk-checkbox-group__hint">
+            {hint}
+          </div>
+        )}
+
+        <CheckboxGroupContext.Provider value={true}>
+          <div className="idsk-checkbox-group__items">{children}</div>
+        </CheckboxGroupContext.Provider>
+
+        {errorMessage && (
+          <div id={errorId} className="idsk-checkbox-group__error-message" role="alert">
+            {errorMessage}
+          </div>
+        )}
+      </fieldset>
+    </div>
   );
 };
 

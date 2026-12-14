@@ -30,7 +30,7 @@ const meta = {
     },
     disabled: {
       control: 'boolean',
-      description: 'Či je checkbox zakázaný',
+      description: 'Či je checkbox neaktívny',
     },
     required: {
       control: 'boolean',
@@ -134,7 +134,7 @@ export const DlhyPomocnyText: Story = {
 };
 
 export const Tooltip: Story = {
-  name: 'S nápoveďou',
+  name: 'S nápovedou',
   args: {
     label: 'Menovka',
     hint: 'Pomôcka',
@@ -162,7 +162,7 @@ export const S_Chybou: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Prop errorMessage zobrazí chybovú správu pod checkboxom.',
+        story: 'Chybový stav checkboxu — zobrazuje červenú ľavú hranu a chybovú správu pod checkboxom.',
       },
     },
   },
@@ -183,8 +183,23 @@ export const Povinny: Story = {
   },
 };
 
+export const Nepovinny: Story = {
+  name: 'Nepovinný',
+  args: {
+    label: 'Menovka',
+    required: false,
+  },
+  parameters: {
+    docs: {
+      description: {
+        story: 'Nepovinný checkbox — zobrazí označenie „nepovinné“ pri menovke.',
+      },
+    },
+  },
+};
+
 export const Zakazany: Story = {
-  name: 'Zakázaný',
+  name: 'Neaktívny',
   args: {
     label: 'Menovka',
     disabled: true,
@@ -192,7 +207,7 @@ export const Zakazany: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Zakázaný (disabled) checkbox.',
+        story: 'Neaktívny (disabled) checkbox.',
       },
     },
   },
@@ -355,6 +370,30 @@ export const SkupinaSOtazkou: Story = {
       description: {
         story:
           'Ukážka skupiny checkboxov ako formulárová otázka — s hintom na úrovni skupiny aj na úrovni jednotlivých možností.',
+      },
+    },
+  },
+};
+
+export const SkupinaSChybou: Story = {
+  name: 'Skupina s chybou',
+  render: () => (
+    <CheckboxGroup
+      legend="Obľúbené ovocie"
+      hint="Vyberte aspoň jednu možnosť."
+      errorMessage="Vyberte aspoň jednu možnosť."
+      required
+    >
+      <Checkbox label="Jablko" name="fruit" value="apple" />
+      <Checkbox label="Banán" name="fruit" value="banana" />
+      <Checkbox label="Pomaranč" name="fruit" value="orange" />
+    </CheckboxGroup>
+  ),
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Chybový stav skupiny — červená ľavá hrana obopína celý obsah skupiny vrátane legendy, pomocného textu a možností.',
       },
     },
   },

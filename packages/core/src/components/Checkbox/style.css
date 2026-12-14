@@ -1,7 +1,19 @@
 @reference "../../style/tailwind.css";
 
+.idsk-checkbox-field,
+.idsk-checkbox-group-field {
+  @apply flex flex-col items-start;
+}
+
+.idsk-checkbox-field--error,
+.idsk-checkbox-group-field--error {
+  @apply border-l-[5px] border-solid border-border-error pl-5;
+}
+
+/* Samotný checkbox potrebuje min-height rovnakú ako jeho štvorček (24px / 44px),
+   aby pri 1-riadkovom texte štvorček neprečnieval pod spodný okraj čiary */
 .idsk-checkbox {
-  @apply relative block pl-6 md:pl-11;
+  @apply relative block min-h-6 pl-6 md:min-h-11 md:pl-11;
 }
 
 .idsk-checkbox__input {
@@ -14,8 +26,6 @@
   @apply idsk-hover-outline;
 }
 
-/* Focus ring around the indicator only (top-left corner of .idsk-checkbox).
-   --_indicator-size matches the indicator: 1.5rem mobile, 2.75rem desktop. */
 .idsk-checkbox:has(.idsk-checkbox__input:focus-visible)::after {
   @apply pointer-events-none absolute z-3 rounded-(--idsk-focus-ring-radius) content-[''];
 
@@ -39,13 +49,17 @@
   }
 }
 
-.idsk-checkbox__label {
-  @apply flex cursor-pointer touch-manipulation gap-space-1 px-2.5 pt-0 idsk-text-main-body md:pt-2;
+.idsk-checkbox__label-wrapper {
+  @apply flex items-start gap-space-1 px-2.5 pt-0 md:pt-2;
 }
 
-.idsk-checkbox__input:checked + .idsk-checkbox__label::before,
-.idsk-checkbox__input:indeterminate + .idsk-checkbox__label::before,
-.idsk-checkbox__input:not(:checked) + .idsk-checkbox__label::before {
+.idsk-checkbox__label {
+  @apply flex cursor-pointer touch-manipulation items-baseline gap-space-1 idsk-text-main-body;
+}
+
+.idsk-checkbox__input:checked ~ .idsk-checkbox__label-wrapper .idsk-checkbox__label::before,
+.idsk-checkbox__input:indeterminate ~ .idsk-checkbox__label-wrapper .idsk-checkbox__label::before,
+.idsk-checkbox__input:not(:checked) ~ .idsk-checkbox__label-wrapper .idsk-checkbox__label::before {
   @apply absolute top-0 left-0 box-border h-6 w-6 rounded-rounding-1 border-2 border-current bg-transparent content-[''] md:h-11 md:w-11;
 }
 
@@ -59,7 +73,7 @@
 }
 
 .idsk-checkbox__input:disabled,
-.idsk-checkbox__input:disabled + .idsk-checkbox__label {
+.idsk-checkbox__input:disabled ~ .idsk-checkbox__label-wrapper .idsk-checkbox__label {
   @apply cursor-not-allowed text-neutral-400;
 }
 
@@ -68,15 +82,23 @@
 }
 
 .idsk-checkbox__error-message {
-  @apply block pl-2.5 idsk-text-hint text-text-error;
+  @apply mt-space-2 block idsk-text-main-body text-text-error;
+}
+
+.idsk-checkbox__optional {
+  @apply text-base leading-6 font-normal text-text-secondary;
+}
+
+.idsk-checkbox__required {
+  @apply inline-block self-start text-2xl leading-none font-bold text-text-error;
 }
 
 .idsk-checkbox-group {
-  @apply m-0 border-0 p-0;
+  @apply m-0 flex min-w-0 flex-col border-0 p-0;
 }
 
 .idsk-checkbox-group__legend {
-  @apply font-sans text-headline-m;
+  @apply p-0 font-sans text-headline-m;
 }
 
 .idsk-checkbox-group__legend-content {
@@ -84,41 +106,33 @@
 }
 
 .idsk-checkbox-group__hint {
-  @apply mt-space-1 idsk-text-main-body md:mt-space-2;
-}
-
-.idsk-checkbox__required {
-  @apply text-text-error;
+  @apply mt-space-2 idsk-text-main-body;
 }
 
 .idsk-checkbox-group__items {
-  @apply mt-space-3 md:mt-space-4;
-}
-
-.idsk-checkbox-group__items,
-.idsk-checkbox-group__subgroup {
-  @apply flex flex-col gap-y-space-4;
+  @apply mt-space-4 flex flex-col gap-y-space-4;
 }
 
 .idsk-checkbox-group__subgroup {
-  @apply pl-6;
+  @apply flex flex-col gap-y-space-4 pl-6;
 }
 
+/* Variant --sm */
 .idsk-checkbox--sm {
-  @apply pl-6;
+  @apply min-h-6 pl-6 md:min-h-6;
 }
 
 .idsk-checkbox--sm .idsk-checkbox__input {
   @apply h-6 w-6;
 }
 
-.idsk-checkbox--sm .idsk-checkbox__label {
+.idsk-checkbox--sm .idsk-checkbox__label-wrapper {
   @apply px-2.5 pt-0;
 }
 
-.idsk-checkbox--sm .idsk-checkbox__input:checked + .idsk-checkbox__label::before,
-.idsk-checkbox--sm .idsk-checkbox__input:indeterminate + .idsk-checkbox__label::before,
-.idsk-checkbox--sm .idsk-checkbox__input:not(:checked) + .idsk-checkbox__label::before {
+.idsk-checkbox--sm .idsk-checkbox__input:checked ~ .idsk-checkbox__label-wrapper .idsk-checkbox__label::before,
+.idsk-checkbox--sm .idsk-checkbox__input:indeterminate ~ .idsk-checkbox__label-wrapper .idsk-checkbox__label::before,
+.idsk-checkbox--sm .idsk-checkbox__input:not(:checked) ~ .idsk-checkbox__label-wrapper .idsk-checkbox__label::before {
   @apply h-6 w-6;
 }
 
@@ -128,5 +142,13 @@
 
 .idsk-checkbox--sm .idsk-checkbox__hint,
 .idsk-checkbox--sm .idsk-checkbox__error-message {
-  @apply pl-space-2;
+  @apply mt-space-2 pl-0;
+}
+
+.idsk-checkbox-group__error-message {
+  @apply mt-space-4 block idsk-text-main-body text-text-error;
+}
+
+.idsk-checkbox__label-wrapper > :not(label) {
+  @apply flex h-6 shrink-0 items-center md:h-7;
 }
