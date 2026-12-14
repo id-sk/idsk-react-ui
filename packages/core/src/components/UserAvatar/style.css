@@ -2,11 +2,10 @@
 
 @layer components {
   .idsk-user-avatar {
-    @apply relative inline-flex items-center gap-space-2;
+    @apply relative inline-flex items-center gap-space-2 pr-[2px];
 
     background: none;
     border: none;
-    padding: 0;
     cursor: default;
     text-align: left;
   }

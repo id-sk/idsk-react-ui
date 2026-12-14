@@ -68,15 +68,6 @@ export const NonInteractive: Story = {
 };
 
 /** Without details — only the avatar circle, no name or caption. */
-export const NoDetails: Story = {
-  name: 'Bez popisov',
-  args: {
-    name: 'Meno Priezvisko',
-    initials: 'MM',
-    showDetails: false,
-    onClick: () => alert('Profil'),
-  },
-};
 
 /** All three variants side by side. */
 export const AllVariants: Story = {
