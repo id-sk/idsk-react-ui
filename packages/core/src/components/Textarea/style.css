@@ -5,6 +5,10 @@
     @apply flex w-full max-w-[610px] flex-col gap-y-(--spacing-space-1);
   }
 
+  .idsk-textarea-container--error {
+    @apply border-l-[5px] border-solid border-border-error pl-5;
+  }
+
   .idsk-textarea__wrapper {
     @apply relative flex w-full;
 
@@ -42,16 +46,20 @@
     @apply flex w-full flex-col;
   }
 
+  .idsk-textarea__label-row {
+    @apply flex items-center gap-x-space-1;
+  }
+
   .idsk-textarea__label-text {
-    @apply flex items-center gap-x-space-1 idsk-text-main-body;
+    @apply flex cursor-pointer items-baseline gap-x-space-1 idsk-text-main-body;
   }
 
   .idsk-textarea__label-required {
-    @apply flex h-6 items-start gap-x-1 text-text-error;
+    @apply inline-flex h-6 self-start items-start text-text-error;
   }
 
   .idsk-textarea__label-not-required {
-    @apply idsk-text-main-body-1 text-text-secondary;
+    @apply text-base leading-6 font-normal text-text-secondary;
   }
 
   .idsk-textarea__subheading,
@@ -60,16 +68,15 @@
   }
 
   .idsk-textarea--error {
-    @apply border-border-error;
+    @apply border-border-error pr-10;
   }
 
   .idsk-textarea__wrapper__error-icon {
-    @apply absolute top-space-3 right-space-3 flex;
-    @apply text-text-error;
+    @apply pointer-events-none absolute top-space-3 right-space-3 flex text-text-error;
   }
 
   .idsk-textarea__error-description {
-    @apply idsk-text-hint text-text-error;
+    @apply mt-space-1 block idsk-text-main-body text-text-error;
   }
 
   .idsk-textarea__footer {
@@ -81,6 +88,6 @@
   }
 
   .idsk-character-count {
-    @apply absolute right-[27px] bottom-space-1 idsk-text-main-body-1 whitespace-nowrap text-text-secondary;
+    @apply pointer-events-none absolute right-[27px] bottom-space-1 idsk-text-main-body-1 whitespace-nowrap text-text-secondary;
   }
 }

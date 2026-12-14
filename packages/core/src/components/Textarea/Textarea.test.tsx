@@ -162,9 +162,9 @@ describe('Textarea', () => {
       expect(asterisk).toHaveAttribute('aria-hidden', 'true');
     });
 
-    it('optional: renders "(nepovinné pole)" text', () => {
+    it('optional: renders "(nepovinné)" text', () => {
       render(<Textarea label="Správa" maxLength={200} />);
-      expect(screen.getByText('(nepovinné pole)')).toBeInTheDocument();
+      expect(screen.getByText('(nepovinné)')).toBeInTheDocument();
     });
   });
 
