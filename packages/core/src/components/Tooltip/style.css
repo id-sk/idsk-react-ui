@@ -17,7 +17,7 @@
     @apply text-icon-link;
     @apply cursor-pointer transition-colors;
     @apply idsk-focus-outline;
-    @apply idsk-hover-outline hover:text-icon-info;
+    @apply idsk-hover-outline;
 
     --idsk-focus-ring-radius: 9999px;
   }
