@@ -63,7 +63,7 @@ const LanguagePicker = React.forwardRef<HTMLButtonElement, LanguagePickerProps>(
           ref={ref}
           aria-haspopup="listbox"
           className={cn(
-            'idsk-button idsk-button--tertiary idsk-button--sm',
+            'idsk-button idsk-button--tertiary-nopadding idsk-button--sm',
             onDark && !isOpen ? 'idsk-button--color-white' : '',
             isOpen && 'idsk-language-picker__trigger--open',
             className,

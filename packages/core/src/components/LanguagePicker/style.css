@@ -1,8 +1,15 @@
 @reference "../../style/tailwind.css";
 
 @layer components {
+  .idsk-button--tertiary-nopadding.idsk-button--sm {
+    @apply px-0;
+  }
+
+  /* Pôvodné pozadie + text pri otvorení, PLUS trvalý biely focus ring aj pri pohybe šípkami v zozname */
   .idsk-language-picker__trigger--open {
     @apply bg-primary-100 text-primary-500;
+    outline: 3px solid var(--focus-on-dark);
+    outline-offset: 2px;
   }
 
   .idsk-language-picker__dropdown {
@@ -14,22 +21,32 @@
   }
 
   .idsk-language-picker__item {
-    @apply relative flex min-h-12 cursor-pointer items-center px-space-4 py-space-2 idsk-text-main-body-1 text-text-primary outline-none select-none;
+    @apply relative flex min-h-12 cursor-pointer items-center py-[5px] pr-3.5 pl-space-4 idsk-text-main-body-1 text-text-link-default outline-none select-none;
 
-    &[data-highlighted] {
-      @apply bg-surface-subtle underline decoration-solid decoration-2 decoration-skip-ink-none;
+    /* Hover myšou: bez zmeny pozadia, len podčiarknutie textu */
+    &:hover,
+    &[data-highlighted]:hover {
+      @apply underline decoration-solid decoration-2 decoration-skip-ink-none;
     }
 
+    /* Klávesnicový focus (ArrowUp / ArrowDown bez hoveru myšou): pozadie + 3px vnútorné orámovanie #0B4199 */
+    &[data-highlighted]:not(:hover) {
+      @apply bg-surface-subtle ring-3 ring-primary-500 ring-inset;
+    }
+
+    /* Selected: svetlomodré pozadie + modrý text + ľavý 3px pásik */
     &[data-selected] {
-      @apply font-bold text-text-link-default;
+      @apply bg-primary-100 text-text-link-default;
 
       &::before {
-        @apply absolute top-0 bottom-0 left-0 w-[3px] bg-text-link-default content-[''];
+        @apply absolute inset-y-[5px] left-[5px] w-[3px] bg-text-link-default content-[''];
       }
     }
 
-    &[data-selected][data-highlighted] {
-      @apply bg-surface-subtle underline decoration-solid decoration-2 decoration-skip-ink-none;
+    /* Selected + hover */
+    &[data-selected]:hover,
+    &[data-selected][data-highlighted]:hover {
+      @apply bg-primary-100 underline decoration-solid decoration-2 decoration-skip-ink-none;
     }
   }
 }

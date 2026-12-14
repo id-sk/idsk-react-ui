@@ -40,22 +40,6 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Default: Story = {
-  name: 'Základný',
-  args: {
-    defaultValue: 'sk',
-    languages: LANGUAGES,
-  },
-  parameters: {
-    docs: {
-      description: {
-        story:
-          'Základný stav — tlačidlo zobrazuje aktívny jazyk, kliknutím sa otvorí rozbaľovací zoznam dostupných jazykov.',
-      },
-    },
-  },
-};
-
 export const OnDarkBackground: Story = {
   name: 'Na tmavom pozadí (TopBar)',
   decorators: [
@@ -74,6 +58,13 @@ export const OnDarkBackground: Story = {
 
 export const ControlledOpen: Story = {
   name: 'Vždy otvorený (open=true)',
+  decorators: [
+    (Story) => (
+      <div className="flex items-center justify-end bg-primary-600 p-4">
+        <Story />
+      </div>
+    ),
+  ],
   args: {
     defaultValue: 'sk',
     languages: LANGUAGES,
@@ -86,13 +77,5 @@ export const ControlledOpen: Story = {
           'Prop `open=true` vynúti trvalo otvorený stav zoznamu — užitočné pri debugovaní alebo testovaní rozbaľovacieho panela.',
       },
     },
-  },
-};
-
-export const SingleLanguage: Story = {
-  name: 'Jeden jazyk',
-  args: {
-    defaultValue: 'sk',
-    languages: [{ value: 'sk', label: 'Slovenčina' }],
   },
 };
