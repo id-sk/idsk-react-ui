@@ -65,9 +65,9 @@ describe('Input', () => {
       expect(screen.getByRole('textbox')).toBeRequired();
     });
 
-    it('optional: renders "(nepovinné pole)" text', () => {
+    it('optional: renders "(nepovinné)" text', () => {
       render(<Input label="Meno" />);
-      expect(screen.getByText('(nepovinné pole)')).toBeInTheDocument();
+      expect(screen.getByText('(nepovinné)')).toBeInTheDocument();
     });
 
     it('optional: input does not have required attribute', () => {
