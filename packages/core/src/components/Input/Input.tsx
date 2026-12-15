@@ -26,7 +26,8 @@ const inputVariants = cva('idsk-input', {
 });
 
 export interface InputProps
-  extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'size'>,
+  extends
+    Omit<React.InputHTMLAttributes<HTMLInputElement>, 'size'>,
     VariantProps<typeof inputVariants> {
   ref?: React.Ref<HTMLInputElement>;
   label?: string;
@@ -71,12 +72,7 @@ function Input({
   const ariaDescribedBy = description ? hintId : undefined;
 
   return (
-    <div
-      className={cn(
-        'idsk-input-container',
-        isError && 'idsk-input-container--error',
-      )}
-    >
+    <div className={cn('idsk-input-container', isError && 'idsk-input-container--error')}>
       {label && (
         <div className="idsk-input__label">
           <div className="idsk-input__label-row">

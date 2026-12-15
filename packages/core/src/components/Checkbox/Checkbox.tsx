@@ -20,7 +20,8 @@ const checkboxVariants = cva('idsk-checkbox', {
 const CheckboxGroupContext = createContext(false);
 
 export interface CheckboxProps
-  extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'size'>,
+  extends
+    Omit<React.InputHTMLAttributes<HTMLInputElement>, 'size'>,
     VariantProps<typeof checkboxVariants> {
   ref?: React.Ref<HTMLInputElement>;
   label: React.ReactNode;
@@ -118,7 +119,10 @@ function Checkbox({
           {tooltip && <Tooltip {...tooltip} />}
         </div>
 
-        <span aria-hidden="true" className="idsk-checkbox__indicator idsk-checkbox__indicator--check">
+        <span
+          aria-hidden="true"
+          className="idsk-checkbox__indicator idsk-checkbox__indicator--check"
+        >
           <CheckIcon size={size === 'sm' ? 16 : 25} />
         </span>
         <span

@@ -21,8 +21,7 @@ const textareaVariants = cva('idsk-textarea', {
 });
 
 export interface TextareaProps
-  extends React.TextareaHTMLAttributes<HTMLTextAreaElement>,
-    VariantProps<typeof textareaVariants> {
+  extends React.TextareaHTMLAttributes<HTMLTextAreaElement>, VariantProps<typeof textareaVariants> {
   ref?: React.Ref<HTMLTextAreaElement>;
   label?: string;
   subheading?: string;
@@ -92,12 +91,7 @@ function Textarea({
     ariaDescribedByParts.length > 0 ? ariaDescribedByParts.join(' ') : undefined;
 
   return (
-    <div
-      className={cn(
-        'idsk-textarea-container',
-        isError && 'idsk-textarea-container--error',
-      )}
-    >
+    <div className={cn('idsk-textarea-container', isError && 'idsk-textarea-container--error')}>
       {label && (
         <div className="idsk-textarea__label">
           <div className="idsk-textarea__label-row">

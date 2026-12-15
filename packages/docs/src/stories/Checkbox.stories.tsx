@@ -162,7 +162,8 @@ export const S_Chybou: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Chybový stav checkboxu — zobrazuje červenú ľavú hranu a chybovú správu pod checkboxom.',
+        story:
+          'Chybový stav checkboxu — zobrazuje červenú ľavú hranu a chybovú správu pod checkboxom.',
       },
     },
   },

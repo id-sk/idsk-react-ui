@@ -1,6 +1,5 @@
 import { Select } from '@id-sk/react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { useState, type ComponentProps } from 'react';
 
 const meta = {
   title: 'Atoms/Select',
@@ -255,7 +254,6 @@ export const SelectedSizeSm: Story = {
     },
   },
 };
-
 
 export const WithDisabledOption: Story = {
   name: 'S deaktivovanou možnosťou',

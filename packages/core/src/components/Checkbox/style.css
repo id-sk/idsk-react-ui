@@ -130,9 +130,18 @@
   @apply px-2.5 pt-0;
 }
 
-.idsk-checkbox--sm .idsk-checkbox__input:checked ~ .idsk-checkbox__label-wrapper .idsk-checkbox__label::before,
-.idsk-checkbox--sm .idsk-checkbox__input:indeterminate ~ .idsk-checkbox__label-wrapper .idsk-checkbox__label::before,
-.idsk-checkbox--sm .idsk-checkbox__input:not(:checked) ~ .idsk-checkbox__label-wrapper .idsk-checkbox__label::before {
+.idsk-checkbox--sm
+  .idsk-checkbox__input:checked
+  ~ .idsk-checkbox__label-wrapper
+  .idsk-checkbox__label::before,
+.idsk-checkbox--sm
+  .idsk-checkbox__input:indeterminate
+  ~ .idsk-checkbox__label-wrapper
+  .idsk-checkbox__label::before,
+.idsk-checkbox--sm
+  .idsk-checkbox__input:not(:checked)
+  ~ .idsk-checkbox__label-wrapper
+  .idsk-checkbox__label::before {
   @apply h-6 w-6;
 }
 

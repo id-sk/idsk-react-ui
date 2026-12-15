@@ -18,7 +18,8 @@ const radioVariants = cva('idsk-radio', {
 const RadioGroupContext = createContext(false);
 
 export interface RadioProps
-  extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'size'>,
+  extends
+    Omit<React.InputHTMLAttributes<HTMLInputElement>, 'size'>,
     VariantProps<typeof radioVariants> {
   ref?: React.Ref<HTMLInputElement>;
   label: React.ReactNode;

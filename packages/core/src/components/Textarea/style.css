@@ -55,7 +55,7 @@
   }
 
   .idsk-textarea__label-required {
-    @apply inline-flex h-6 self-start items-start text-text-error;
+    @apply inline-flex h-6 items-start self-start text-text-error;
   }
 
   .idsk-textarea__label-not-required {

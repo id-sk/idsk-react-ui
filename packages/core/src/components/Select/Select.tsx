@@ -127,12 +127,7 @@ function Select({
   const ariaDescribedBy = inputDescription ? hintId : undefined;
 
   return (
-    <div
-      className={cn(
-        'idsk-select-container',
-        isError && 'idsk-select-container--error',
-      )}
-    >
+    <div className={cn('idsk-select-container', isError && 'idsk-select-container--error')}>
       {label && (
         <div className="idsk-select__label">
           <div className="idsk-select__label-row">

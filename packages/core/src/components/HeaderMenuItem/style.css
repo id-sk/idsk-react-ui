@@ -1,7 +1,7 @@
 @reference "../../style/tailwind.css";
 
 @layer components {
- /* ─── Trigger ────────────────────────────────────────────────────────────── */
+  /* ─── Trigger ────────────────────────────────────────────────────────────── */
 
   .idsk-header-menu-item {
     @apply relative flex h-[48px] cursor-pointer flex-col items-start rounded-rounding-1 bg-transparent p-0 text-left no-underline;
@@ -30,7 +30,7 @@
     @apply outline-none;
 
     box-shadow:
-      0 0 0 var(--idsk-focus-ring-gap, 2px) var(--surface-default, #ffffff),
+      0 0 0 var(--idsk-focus-ring-gap, 2px) var(--surface-default, #fff),
       0 0 0 calc(var(--idsk-focus-ring-gap, 2px) + var(--idsk-focus-ring-width, 3px))
         var(--idsk-focus-ring-color, var(--focus-default));
   }
@@ -65,10 +65,12 @@
     &[data-highlighted]:hover {
       @apply underline decoration-solid decoration-2 decoration-skip-ink-none;
     }
+
     /* Klávesnicový focus (ArrowUp / ArrowDown bez hoveru myšou): pozadie + 3px vnútorné orámovanie #0B4199 */
     &[data-highlighted]:not(:hover) {
       @apply bg-surface-subtle ring-3 ring-primary-500 ring-inset;
     }
+
     /* Selected: svetlomodré pozadie + modrý text + ľavý 3px pásik */
     &[data-selected],
     &[aria-current='page'] {

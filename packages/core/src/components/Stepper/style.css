@@ -131,7 +131,7 @@
 
   @media (hover: hover) {
     button.idsk-stepper__step:hover .idsk-stepper__label {
-      @apply  decoration-skip-ink-none idsk-hover-underline-3;
+      @apply idsk-hover-underline-3 decoration-skip-ink-none;
     }
   }
 

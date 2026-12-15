@@ -8,6 +8,7 @@
   /* Pôvodné pozadie + text pri otvorení, PLUS trvalý biely focus ring aj pri pohybe šípkami v zozname */
   .idsk-language-picker__trigger--open {
     @apply bg-primary-100 text-primary-500;
+
     outline: 3px solid var(--focus-on-dark);
     outline-offset: 2px;
   }

@@ -4,6 +4,7 @@
   .idsk-select-container {
     @apply flex w-full max-w-[640px] flex-col gap-y-(--spacing-space-1);
   }
+
   .idsk-select-container--error {
     @apply border-l-[5px] border-solid border-border-error pl-5;
   }
@@ -71,10 +72,12 @@
   }
 
   /* ------------------------------------------------------------------ */
+
   /* Dropdown panel                                                      */
+
   /* ------------------------------------------------------------------ */
   .idsk-select__dropdown {
-    @apply z-50 overflow-hidden rounded-rounding-1 border-2 border-border-subtle bg-surface-default ;
+    @apply z-50 overflow-hidden rounded-rounding-1 border-2 border-border-subtle bg-surface-default;
 
     --idsk-select-dropdown-max-height: 300px;
 
@@ -99,8 +102,7 @@
       @apply underline decoration-solid decoration-2 decoration-skip-ink-none;
     }
 
-  
-    &[data-highlighted]:not(:hover):not([data-disabled]) {
+    &[data-highlighted]:not(:hover, [data-disabled]) {
       @apply bg-surface-subtle ring-3 ring-primary-500 ring-inset;
     }
 
@@ -129,7 +131,9 @@
   }
 
   /* ------------------------------------------------------------------ */
+
   /* Native <select> — progressive enhancement (no React/Radix)         */
+
   /* ------------------------------------------------------------------ */
   select.idsk-select {
     @apply appearance-none;
@@ -148,7 +152,9 @@
   }
 
   /* ------------------------------------------------------------------ */
+
   /* Field label                                                         */
+
   /* ------------------------------------------------------------------ */
   .idsk-select__label {
     @apply flex w-full flex-col;
@@ -163,7 +169,7 @@
   }
 
   .idsk-select__label-required {
-    @apply inline-flex h-6 self-start items-start text-text-error;
+    @apply inline-flex h-6 items-start self-start text-text-error;
   }
 
   .idsk-select__label-not-required {

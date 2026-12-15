@@ -163,7 +163,7 @@ describe('Textarea', () => {
     });
 
     it('optional: renders "(nepovinné)" text', () => {
-      render(<Textarea label="Správa" maxLength={200} />);
+      render(<Textarea label="Správa" required={false} maxLength={200} />);
       expect(screen.getByText('(nepovinné)')).toBeInTheDocument();
     });
   });

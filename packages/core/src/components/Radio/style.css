@@ -118,7 +118,10 @@
 }
 
 .idsk-radio--sm .idsk-radio__input:checked ~ .idsk-radio__label-wrapper .idsk-radio__label::before,
-.idsk-radio--sm .idsk-radio__input:not(:checked) ~ .idsk-radio__label-wrapper .idsk-radio__label::before {
+.idsk-radio--sm
+  .idsk-radio__input:not(:checked)
+  ~ .idsk-radio__label-wrapper
+  .idsk-radio__label::before {
   @apply h-6 w-6;
 }
 

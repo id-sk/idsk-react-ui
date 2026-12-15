@@ -66,12 +66,12 @@ describe('Input', () => {
     });
 
     it('optional: renders "(nepovinné)" text', () => {
-      render(<Input label="Meno" />);
+      render(<Input label="Meno" required={false} />);
       expect(screen.getByText('(nepovinné)')).toBeInTheDocument();
     });
 
     it('optional: input does not have required attribute', () => {
-      render(<Input label="Meno" />);
+      render(<Input label="Meno" required={false} />);
       expect(screen.getByRole('textbox')).not.toBeRequired();
     });
   });
@@ -139,9 +139,13 @@ describe('Input', () => {
       expect(screen.getByText('Pole je povinné')).toBeInTheDocument();
     });
 
-    it('errorDescription not rendered in default state', () => {
-      render(<Input errorDescription="hidden" />);
-      expect(screen.queryByText('hidden')).toBeNull();
+    it('errorDescription alone switches the input into error state', () => {
+      render(<Input errorDescription="Pole je povinné" id="meno" />);
+      const input = screen.getByRole('textbox');
+      expect(screen.getByText('Pole je povinné')).toBeInTheDocument();
+      expect(input).toHaveClass('idsk-input--error');
+      expect(input).toHaveAttribute('aria-invalid', 'true');
+      expect(input).toHaveAttribute('aria-errormessage', 'meno-error');
     });
 
     it('input has aria-errormessage referencing error span id', () => {
