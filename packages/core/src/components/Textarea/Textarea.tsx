@@ -26,11 +26,12 @@ export interface TextareaProps
   label?: string;
   subheading?: string;
   required?: boolean;
+  optional?: boolean;
   description?: string;
   disabled?: boolean;
   errorDescription?: string;
   tooltip?: TooltipProps;
-  maxLength: number;
+  maxLength?: number;
 }
 
 /**
@@ -42,7 +43,8 @@ function Textarea({
   label,
   subheading,
   id,
-  required,
+  required = true,
+  optional = true,
   description,
   disabled,
   errorDescription,
@@ -61,7 +63,9 @@ function Textarea({
   const counterSrId = `${textareaId}-counter-sr`;
   const subheadingId = `${textareaId}-subheading`;
 
-  const isError = variant === 'error';
+  // Chybový stav nastane buď cez variant="error", alebo zadaním errorDescription
+  const isError = variant === 'error' || Boolean(errorDescription);
+  const effectiveVariant = isError ? 'error' : variant;
 
   // For uncontrolled usage, track char count via state; for controlled, derive from value directly.
   const [uncontrolledCount, setUncontrolledCount] = useState(
@@ -87,31 +91,35 @@ function Textarea({
     ariaDescribedByParts.length > 0 ? ariaDescribedByParts.join(' ') : undefined;
 
   return (
-    <div className="idsk-textarea-container">
+    <div className={cn('idsk-textarea-container', isError && 'idsk-textarea-container--error')}>
       {label && (
-        <Label.Root htmlFor={textareaId} className="idsk-textarea__label">
-          <span className="idsk-textarea__label-text">
-            {label}{' '}
-            {required ? (
-              <span className="idsk-textarea__label-required" aria-hidden={true}>
-                <AsteriskIcon size={7} />
-              </span>
-            ) : (
-              <span className="idsk-textarea__label-not-required">(nepovinné pole)</span>
-            )}
+        <div className="idsk-textarea__label">
+          <div className="idsk-textarea__label-row">
+            <Label.Root htmlFor={textareaId} className="idsk-textarea__label-text">
+              <span>{label}</span>
+              {required ? (
+                <span className="idsk-textarea__label-required" aria-hidden={true}>
+                  <AsteriskIcon size={8} />
+                </span>
+              ) : (
+                optional && <span className="idsk-textarea__label-not-required">(nepovinné)</span>
+              )}
+            </Label.Root>
             {tooltip && <Tooltip {...tooltip} />}
-          </span>
-        </Label.Root>
+          </div>
+        </div>
       )}
+
       {subheading && (
         <span id={subheadingId} className="idsk-textarea__subheading">
           {subheading}
         </span>
       )}
+
       <div className={cn('idsk-textarea__wrapper')}>
         <textarea
           id={textareaId}
-          className={cn(textareaVariants({ variant, className }))}
+          className={cn(textareaVariants({ variant: effectiveVariant, className }))}
           ref={ref}
           required={required}
           disabled={disabled}
@@ -143,21 +151,23 @@ function Textarea({
         )}
       </div>
 
-      <div className="idsk-textarea__footer">
-        <div className="idsk-textarea__footer-left">
-          {description && (
-            <span id={hintId} className="idsk-textarea__description">
-              {description}
-            </span>
-          )}
+      {(description || (isError && errorDescription)) && (
+        <div className="idsk-textarea__footer">
+          <div className="idsk-textarea__footer-left">
+            {description && (
+              <span id={hintId} className="idsk-textarea__description">
+                {description}
+              </span>
+            )}
 
-          {isError && errorDescription && (
-            <span id={errorId} className="idsk-textarea__error-description" role="alert">
-              {errorDescription}
-            </span>
-          )}
+            {isError && errorDescription && (
+              <span id={errorId} className="idsk-textarea__error-description" role="alert">
+                {errorDescription}
+              </span>
+            )}
+          </div>
         </div>
-      </div>
+      )}
     </div>
   );
 }

@@ -1,6 +1,5 @@
 import { Select } from '@id-sk/react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { useState, type ComponentProps } from 'react';
 
 const meta = {
   title: 'Atoms/Select',
@@ -117,7 +116,7 @@ export const Optional: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Nepovinné pole — zobrazuje text "(nepovinné pole)" vedľa labelu.',
+        story: 'Nepovinné pole — zobrazuje text "(nepovinné)" vedľa labelu.',
       },
     },
   },
@@ -191,7 +190,7 @@ export const ErrorWithHint: Story = {
 };
 
 export const Disabled: Story = {
-  name: 'Zakázané',
+  name: 'Neaktívne',
   args: {
     required: true,
     labelDescription: 'Popis rozbaľovacieho poľa',
@@ -256,40 +255,6 @@ export const SelectedSizeSm: Story = {
   },
 };
 
-export const WithGroups: Story = {
-  name: 'So skupinami možností',
-  args: {
-    label: 'Mesto',
-    placeholder: 'Vyberte mesto',
-    required: true,
-    options: undefined,
-    groups: [
-      {
-        label: 'Slovensko',
-        options: [
-          { value: 'ba', label: 'Bratislava' },
-          { value: 'ke', label: 'Košice' },
-          { value: 'bb', label: 'Banská Bystrica' },
-        ],
-      },
-      {
-        label: 'Česká republika',
-        options: [
-          { value: 'prg', label: 'Praha' },
-          { value: 'brno', label: 'Brno' },
-        ],
-      },
-    ],
-  },
-  parameters: {
-    docs: {
-      description: {
-        story: 'Zoskupené možnosti pomocou `groups` — každá skupina má `label` a pole `options`.',
-      },
-    },
-  },
-};
-
 export const WithDisabledOption: Story = {
   name: 'S deaktivovanou možnosťou',
   args: {
@@ -332,53 +297,6 @@ export const WithTooltip: Story = {
       description: {
         story:
           'Prop `tooltip` zobrazí ikonu „i" vedľa labelu s kontextovou nápovedom (komponent Tooltip).',
-      },
-    },
-  },
-};
-
-const ControlledSelect = (args: ComponentProps<typeof Select>) => {
-  const [value, setValue] = useState('');
-  return (
-    <div className="flex flex-col gap-4">
-      <Select {...args} value={value} onValueChange={setValue} />
-      <p className="text-sm text-gray-600">
-        Vybraná hodnota: <strong>{value || '(žiadna)'}</strong>
-      </p>
-    </div>
-  );
-};
-
-export const AlwaysOpen: Story = {
-  name: 'Vždy otvorený',
-  args: {
-    label: 'Vždy otvorené rozbaľovacie pole',
-    open: true,
-    onOpenChange: () => {},
-  },
-  parameters: {
-    docs: {
-      description: {
-        story:
-          'Riadený stav `open={true}` s prázdnym `onOpenChange` — dropdown zostáva natrvalo otvorený, užitočné pre vizuálnu kontrolu a dokumentáciu obsahu ponuky.',
-      },
-    },
-  },
-};
-
-export const Controlled: Story = {
-  name: 'Riadený stav (controlled)',
-  render: (args) => <ControlledSelect {...args} />,
-  args: {
-    label: 'Riadený select',
-    placeholder: 'Vyberte možnosť',
-    required: true,
-  },
-  parameters: {
-    docs: {
-      description: {
-        story:
-          'Riadený (controlled) režim — `value` a `onValueChange` riadia stav externe. Vybraná hodnota sa zobrazuje pod poľom.',
       },
     },
   },

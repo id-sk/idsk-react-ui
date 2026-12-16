@@ -5,18 +5,18 @@ import { Checkbox, CheckboxGroup } from './Checkbox';
 describe('Checkbox', () => {
   it('renders correctly with label', () => {
     render(<Checkbox label="Option 1" />);
-    expect(screen.getByLabelText('Option 1')).toBeInTheDocument();
+    expect(screen.getByRole('checkbox', { name: 'Option 1' })).toBeInTheDocument();
   });
 
   it('renders with unique id and links to label', () => {
     render(<Checkbox label="Option 1" id="custom-id" />);
-    const input = screen.getByLabelText('Option 1');
+    const input = screen.getByRole('checkbox', { name: 'Option 1' });
     expect(input).toHaveAttribute('id', 'custom-id');
   });
 
   it('renders hint and links with aria-describedby', () => {
     render(<Checkbox label="Option 1" hint="This is a hint" id="test-id" />);
-    const input = screen.getByLabelText('Option 1');
+    const input = screen.getByRole('checkbox', { name: 'Option 1' });
     const hint = screen.getByText('This is a hint');
     expect(hint).toHaveAttribute('id', 'test-id-hint');
     expect(input).toHaveAttribute('aria-describedby', 'test-id-hint');
@@ -24,7 +24,7 @@ describe('Checkbox', () => {
 
   it('renders error message and links with aria-errormessage and aria-invalid', () => {
     render(<Checkbox label="Option 1" errorMessage="Error occurred" id="test-id" />);
-    const input = screen.getByLabelText('Option 1');
+    const input = screen.getByRole('checkbox', { name: 'Option 1' });
     const error = screen.getByText('Error occurred');
     expect(error).toHaveAttribute('id', 'test-id-error');
     expect(input).toHaveAttribute('aria-errormessage', 'test-id-error');
@@ -40,12 +40,12 @@ describe('Checkbox', () => {
 
   it('is disabled when disabled prop is passed', () => {
     render(<Checkbox label="Option 1" disabled />);
-    expect(screen.getByLabelText('Option 1')).toBeDisabled();
+    expect(screen.getByRole('checkbox', { name: 'Option 1' })).toBeDisabled();
   });
 
   it('supports indeterminate state', () => {
     const { rerender } = render(<Checkbox label="Option 1" indeterminate />);
-    const input = screen.getByLabelText('Option 1') as HTMLInputElement;
+    const input = screen.getByRole('checkbox', { name: 'Option 1' }) as HTMLInputElement;
     expect(input.indeterminate).toBe(true);
 
     rerender(<Checkbox label="Option 1" indeterminate={false} />);

@@ -1,7 +1,19 @@
 @reference "../../style/tailwind.css";
 
+/* Vonkajšie wrappery – flex-col zaručí, že ľavý error border ide 100 % odvrchu po spodok */
+.idsk-radio-field,
+.idsk-radio-group-field {
+  @apply flex flex-col items-start;
+}
+
+.idsk-radio-field--error,
+.idsk-radio-group-field--error {
+  @apply border-l-[5px] border-solid border-border-error pl-5;
+}
+
+/* min-h-6 / md:min-h-space-7 zabezpečí, že kontajner má vždy aspoň výšku kruhu radio tlačidla */
 .idsk-radio {
-  @apply relative block pl-6 md:pl-space-7;
+  @apply relative block min-h-6 pl-6 md:min-h-space-7 md:pl-space-7;
 }
 
 .idsk-radio__input {
@@ -14,29 +26,38 @@
   @apply idsk-hover-outline;
 }
 
-.idsk-radio__label {
-  @apply flex cursor-pointer touch-manipulation gap-space-1 px-space-2 pt-0.5 idsk-text-main-body text-neutral-900 md:pt-1.5;
+.idsk-radio__label-wrapper {
+  @apply flex items-start gap-space-1 px-space-2 pt-0.5 md:pt-1.5;
 }
 
-.idsk-radio__input:checked + .idsk-radio__label::before,
-.idsk-radio__input:not(:checked) + .idsk-radio__label::before {
+.idsk-radio__label {
+  @apply flex cursor-pointer touch-manipulation items-baseline gap-space-1 idsk-text-main-body text-neutral-900;
+}
+
+/* Tooltip ikona vycentrovaná na výšku prvého riadku textu */
+.idsk-radio__label-wrapper > :not(label) {
+  @apply flex h-6 shrink-0 items-center md:h-7;
+}
+
+.idsk-radio__input:checked ~ .idsk-radio__label-wrapper .idsk-radio__label::before,
+.idsk-radio__input:not(:checked) ~ .idsk-radio__label-wrapper .idsk-radio__label::before {
   @apply absolute top-0 left-0 box-border h-6 w-6 rounded-full border-2 border-neutral-800 bg-transparent content-[''] md:h-space-7 md:w-space-7;
 }
 
-.idsk-radio__input:checked + .idsk-radio__label::after {
+.idsk-radio__input:checked ~ .idsk-radio__label-wrapper .idsk-radio__label::after {
   @apply absolute top-[7px] left-[7px] h-space-2 w-space-2 rounded-full bg-neutral-800 content-[''] md:top-space-2 md:left-space-2 md:h-space-4 md:w-space-4;
 }
 
 .idsk-radio__input:disabled,
-.idsk-radio__input:disabled + .idsk-radio__label {
+.idsk-radio__input:disabled ~ .idsk-radio__label-wrapper .idsk-radio__label {
   @apply cursor-not-allowed text-neutral-400;
 }
 
-.idsk-radio__input:disabled + .idsk-radio__label::before {
+.idsk-radio__input:disabled ~ .idsk-radio__label-wrapper .idsk-radio__label::before {
   @apply border-neutral-400;
 }
 
-.idsk-radio__input:disabled + .idsk-radio__label::after {
+.idsk-radio__input:disabled ~ .idsk-radio__label-wrapper .idsk-radio__label::after {
   @apply bg-neutral-400;
 }
 
@@ -44,55 +65,66 @@
   @apply pl-space-2 idsk-text-hint;
 }
 
+/* Chybová hláška zarovnaná na ľavú hranu samotného radio prvku pod jeho spodným okrajom */
 .idsk-radio__error-message {
-  @apply block pl-space-2 idsk-text-hint text-text-error;
+  @apply mt-space-2 block idsk-text-main-body font-bold text-text-error;
 }
 
 .idsk-radio__required {
-  @apply text-text-error;
+  @apply inline-block self-start text-2xl leading-none font-bold text-text-error;
 }
 
+.idsk-radio__optional {
+  @apply text-base leading-6 font-normal text-text-secondary;
+}
+
+/* Radio Group */
 .idsk-radio-group {
-  @apply m-0 border-0 p-0;
+  @apply m-0 flex min-w-0 flex-col border-0 p-0;
 }
 
 .idsk-radio-group__legend {
-  @apply font-sans text-headline-m;
+  @apply p-0 font-sans text-headline-m;
 }
 
 .idsk-radio-group__legend-content {
-  @apply flex items-center gap-space-1;
+  @apply flex items-baseline gap-space-1;
 }
 
 .idsk-radio-group__hint {
-  @apply mt-space-1 idsk-text-main-body md:mt-space-2;
-}
-
-.idsk-radio-group__error-message {
-  @apply block idsk-text-hint text-text-error;
+  @apply mt-space-2 idsk-text-main-body;
 }
 
 .idsk-radio-group__items {
-  @apply mt-space-3 flex flex-col gap-y-space-3 md:mt-space-4 md:gap-y-space-4;
+  @apply mt-space-4 flex flex-col gap-y-space-4;
 }
 
+/* Chybová hláška celej skupiny až dole pod položkami */
+.idsk-radio-group__error-message {
+  @apply mt-space-4 block idsk-text-main-body text-text-error;
+}
+
+/* Variant --sm */
 .idsk-radio--sm {
-  @apply pl-6;
+  @apply min-h-6 pl-6 md:min-h-6;
 }
 
 .idsk-radio--sm .idsk-radio__input {
   @apply h-6 w-6;
 }
 
-.idsk-radio--sm .idsk-radio__label {
+.idsk-radio--sm .idsk-radio__label-wrapper {
   @apply px-space-2 pt-0;
 }
 
-.idsk-radio--sm .idsk-radio__input:checked + .idsk-radio__label::before,
-.idsk-radio--sm .idsk-radio__input:not(:checked) + .idsk-radio__label::before {
+.idsk-radio--sm .idsk-radio__input:checked ~ .idsk-radio__label-wrapper .idsk-radio__label::before,
+.idsk-radio--sm
+  .idsk-radio__input:not(:checked)
+  ~ .idsk-radio__label-wrapper
+  .idsk-radio__label::before {
   @apply h-6 w-6;
 }
 
-.idsk-radio--sm .idsk-radio__input:checked + .idsk-radio__label::after {
+.idsk-radio--sm .idsk-radio__input:checked ~ .idsk-radio__label-wrapper .idsk-radio__label::after {
   @apply top-[7px] left-[7px] h-space-2 w-space-2;
 }

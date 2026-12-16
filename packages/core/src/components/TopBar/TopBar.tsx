@@ -71,7 +71,7 @@ const TopBar = React.forwardRef<HTMLDivElement, TopBarProps>(
         <div className="idsk-top-bar__bar">
           <div className="idsk-top-bar__bar-inner">
             <Button
-              variant="tertiary"
+              variant="tertiaryNoPadding"
               colorScheme="white"
               size="sm"
               className="idsk-top-bar__toggle-btn"

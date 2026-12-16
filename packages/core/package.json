@@ -16,7 +16,9 @@
     "**/*.css",
     "./dist/vanilla*.js"
   ],
-  "files": ["dist"],
+  "files": [
+    "dist"
+  ],
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",

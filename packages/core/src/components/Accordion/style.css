@@ -8,6 +8,8 @@
   .idsk-accordion__item {
     @apply relative rounded-rounding-m border-2 border-border-subtle;
 
+    isolation: isolate;
+
     --idsk-focus-ring-radius: calc(
       var(--corner-radius-rounding-m) + var(--idsk-focus-ring-width) + var(--idsk-focus-ring-gap)
     );
@@ -39,6 +41,8 @@
   }
 
   .idsk-accordion__button[aria-expanded='true'] {
+    @apply relative z-10;
+
     border-bottom-left-radius: 0;
     border-bottom-right-radius: 0;
   }

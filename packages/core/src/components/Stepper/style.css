@@ -131,7 +131,7 @@
 
   @media (hover: hover) {
     button.idsk-stepper__step:hover .idsk-stepper__label {
-      @apply underline decoration-solid decoration-2 decoration-skip-ink-none;
+      @apply idsk-hover-underline-3 decoration-skip-ink-none;
     }
   }
 
@@ -185,7 +185,7 @@
 
   /* ========== LABEL ========== */
   .idsk-stepper__label {
-    @apply text-base leading-snug text-text-primary;
+    @apply text-base leading-snug text-text-primary underline;
   }
 
   /* ========== STATE: ACTIVE ========== */

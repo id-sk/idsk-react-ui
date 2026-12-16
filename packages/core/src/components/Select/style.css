@@ -5,6 +5,10 @@
     @apply flex w-full max-w-[640px] flex-col gap-y-(--spacing-space-1);
   }
 
+  .idsk-select-container--error {
+    @apply border-l-[5px] border-solid border-border-error pl-5;
+  }
+
   .idsk-select__wrapper {
     @apply relative flex w-full;
 
@@ -69,14 +73,15 @@
 
   /* ------------------------------------------------------------------ */
 
-  /* Dropdown panel — Figma "Dropdown list" node                         */
+  /* Dropdown panel                                                      */
 
   /* ------------------------------------------------------------------ */
   .idsk-select__dropdown {
-    @apply z-50 overflow-hidden rounded-rounding-1 border-2 border-border-subtle bg-surface-default;
+    @apply overflow-hidden rounded-rounding-1 border-2 border-border-subtle bg-surface-default;
 
     --idsk-select-dropdown-max-height: 300px;
 
+    z-index: var(--idsk-z-dropdown, 300);
     width: var(--radix-select-trigger-width, 100%);
     max-height: var(
       --radix-select-content-available-height,
@@ -91,25 +96,28 @@
 
   /* Individual option row */
   .idsk-select__item {
-    @apply relative flex min-h-12 cursor-pointer items-center px-space-4 py-space-2 idsk-text-main-body-1 text-text-primary outline-none select-none;
+    @apply relative flex min-h-12 cursor-pointer items-center py-[5px] pr-3.5 pl-space-4 idsk-text-main-body-1 text-text-link-default outline-none select-none;
 
-    /* Hover: subtle background + underline (2 px, no skip-ink) */
-    &[data-highlighted] {
-      @apply bg-surface-subtle underline decoration-solid decoration-2 decoration-skip-ink-none;
+    &:hover:not([data-disabled]),
+    &[data-highlighted]:hover:not([data-disabled]) {
+      @apply underline decoration-solid decoration-2 decoration-skip-ink-none;
     }
 
-    /* Selected: bold + primary-blue text + 3 px accent bar via pseudo-element */
+    &[data-highlighted]:not(:hover, [data-disabled]) {
+      @apply bg-surface-subtle ring-3 ring-primary-500 ring-inset;
+    }
+
     &[data-state='checked'] {
-      @apply font-bold text-text-link-default;
+      @apply bg-primary-100 text-text-link-default;
 
       &::before {
-        @apply absolute top-0 bottom-0 left-0 w-[3px] bg-text-link-default content-[''];
+        @apply absolute inset-y-[5px] left-[5px] w-[3px] bg-text-link-default content-[''];
       }
     }
 
-    /* Selected + hover adds subtle bg + underline */
-    &[data-state='checked'][data-highlighted] {
-      @apply bg-surface-subtle underline decoration-solid decoration-2 decoration-skip-ink-none;
+    &[data-state='checked']:hover:not([data-disabled]),
+    &[data-state='checked'][data-highlighted]:hover:not([data-disabled]) {
+      @apply bg-primary-100 underline decoration-solid decoration-2 decoration-skip-ink-none;
     }
 
     /* Disabled */
@@ -128,8 +136,6 @@
   /* Native <select> — progressive enhancement (no React/Radix)         */
 
   /* ------------------------------------------------------------------ */
-
-  /* Hide the browser's native dropdown arrow and opt into CSS styling */
   select.idsk-select {
     @apply appearance-none;
 
@@ -138,12 +144,10 @@
     }
   }
 
-  /* Disabled chevron when native select is disabled */
   .idsk-select__wrapper:has(select.idsk-select:disabled) .idsk-select__chevron {
     @apply text-text-disabled;
   }
 
-  /* Chevron rotation when vanilla open state is active (JS toggles --open class) */
   .idsk-select__wrapper:has(select.idsk-select--open) .idsk-select__chevron {
     @apply rotate-180;
   }
@@ -157,16 +161,20 @@
     @apply flex w-full flex-col;
   }
 
+  .idsk-select__label-row {
+    @apply flex items-center gap-x-space-1;
+  }
+
   .idsk-select__label-text {
-    @apply flex items-center gap-x-space-1 idsk-text-main-body;
+    @apply flex cursor-pointer items-baseline gap-x-space-1 idsk-text-main-body;
   }
 
   .idsk-select__label-required {
-    @apply flex h-6 items-start gap-x-1 text-text-error;
+    @apply inline-flex h-6 items-start self-start text-text-error;
   }
 
   .idsk-select__label-not-required {
-    @apply idsk-text-main-body-1 text-text-secondary;
+    @apply text-base leading-6 font-normal text-text-secondary;
   }
 
   .idsk-select__label-description,
@@ -174,7 +182,8 @@
     @apply idsk-text-hint;
   }
 
+  /* Jednotná výrazná typografia chybovej hlášky */
   .idsk-select__error-description {
-    @apply idsk-text-hint text-text-error;
+    @apply mt-space-1 block idsk-text-main-body text-text-error;
   }
 }

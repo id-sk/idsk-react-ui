@@ -4,19 +4,14 @@
   /* ─── Trigger ────────────────────────────────────────────────────────────── */
 
   .idsk-header-menu-item {
-    @apply relative flex h-[48px] cursor-pointer flex-col items-start bg-transparent p-0 text-left no-underline;
+    @apply relative flex h-[48px] cursor-pointer flex-col items-start rounded-rounding-1 bg-transparent p-0 text-left no-underline;
     @apply idsk-focus-outline;
   }
 
-  /* Hover: sivý inset rámček, len na zariadeniach s myšou */
+  /* Hover: zaoblený sivý rámik po obvode (nie scvrknutý dovnútra), len na zariadeniach s myšou */
   @media (hover: hover) {
-    .idsk-header-menu-item:not([data-state='open']):hover::before {
-      @apply pointer-events-none absolute content-[''];
-
-      inset: 1px 0 0;
-      border: var(--stroke-thickness-hover-ring) solid var(--hover-ring);
-      border-radius: var(--stroke-thickness-hover-ring);
-      z-index: 1;
+    .idsk-header-menu-item:not([data-state='open']):hover {
+      box-shadow: 0 0 0 var(--stroke-thickness-hover-ring) var(--hover-ring);
     }
   }
 
@@ -30,7 +25,16 @@
     @apply border-b-text-accent;
   }
 
-  /* Open (dropdown rozbalený): modrý spodný okraj + svetlomodrý bg */
+  /* Open (dropdown rozbalený): rovnaký zaoblený focus ring ako pri klávesnici, žiadny ostrý natívny outline */
+  .idsk-header-menu-item--open {
+    @apply outline-none;
+
+    box-shadow:
+      0 0 0 var(--idsk-focus-ring-gap, 2px) var(--surface-default, #fff),
+      0 0 0 calc(var(--idsk-focus-ring-gap, 2px) + var(--idsk-focus-ring-width, 3px))
+        var(--idsk-focus-ring-color, var(--focus-default));
+  }
+
   .idsk-header-menu-item--open .idsk-header-menu-item__content {
     background-color: var(--component-button-tertiary-background-active);
 
@@ -48,17 +52,41 @@
   /* ─── Dropdown panel ─────────────────────────────────────────────────────── */
 
   .idsk-header-menu-item__panel {
-    @apply z-50 flex w-[249px] flex-col overflow-hidden rounded-(--corner-radius-rounding-s) border-2 border-border-subtle bg-surface-default;
+    @apply z-201 flex w-[249px] flex-col overflow-hidden rounded-(--corner-radius-rounding-s) border-2 border-border-subtle bg-surface-default;
 
-    box-shadow: 0 12px 16px rgb(26 26 26 / 24%);
+    box-shadow: var(--idsk-shadow-middle);
   }
 
   .idsk-header-menu-item__panel-item {
-    @apply relative flex min-h-12 cursor-pointer items-center px-space-4 py-space-2 idsk-text-main-body-1 text-text-primary no-underline outline-none select-none;
+    @apply relative flex min-h-12 cursor-pointer items-center py-[5px] pr-3.5 pl-space-4 idsk-text-main-body-1 text-text-link-default no-underline outline-none select-none;
 
-    /* Hover aj keyboard focus (Radix nastavuje data-highlighted pre oboje) */
-    &[data-highlighted] {
-      @apply bg-surface-subtle underline decoration-solid decoration-2 decoration-skip-ink-none;
+    /* Hover myšou: bez zmeny pozadia, len podčiarknutie textu */
+    &:hover,
+    &[data-highlighted]:hover {
+      @apply underline decoration-solid decoration-2 decoration-skip-ink-none;
+    }
+
+    /* Klávesnicový focus (ArrowUp / ArrowDown bez hoveru myšou): pozadie + 3px vnútorné orámovanie #0B4199 */
+    &[data-highlighted]:not(:hover) {
+      @apply bg-surface-subtle ring-3 ring-primary-500 ring-inset;
+    }
+
+    /* Selected: svetlomodré pozadie + modrý text + ľavý 3px pásik */
+    &[data-selected],
+    &[aria-current='page'] {
+      @apply bg-primary-100 text-text-link-default;
+
+      &::before {
+        @apply absolute inset-y-[5px] left-[5px] w-[3px] bg-text-link-default content-[''];
+      }
+    }
+
+    /* Selected + hover */
+    &[data-selected]:hover,
+    &[data-selected][data-highlighted]:hover,
+    &[aria-current='page']:hover,
+    &[aria-current='page'][data-highlighted]:hover {
+      @apply bg-primary-100 underline decoration-solid decoration-2 decoration-skip-ink-none;
     }
   }
 }

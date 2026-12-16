@@ -32,7 +32,12 @@ export function init(container: HTMLElement): void {
 
   const uid = native.id || `idsk-sel-${++_uid}`;
   const listboxId = `${uid}-lb`;
-  const isError = native.classList.contains('idsk-select--error');
+  const isError =
+    native.classList.contains('idsk-select--error') ||
+    container.classList.contains('idsk-select-container--error');
+  if (isError) {
+    container.classList.add('idsk-select-container--error');
+  }
   const isSm = native.classList.contains('idsk-select--sm');
 
   // Rename native id — trigger will take the original id so the <label for> still works
@@ -106,8 +111,6 @@ export function init(container: HTMLElement): void {
   dropdown.setAttribute('role', 'listbox');
   dropdown.className = 'idsk-select__dropdown';
   dropdown.hidden = true;
-  // Radix positions via Portal + CSS vars; we position inline within the relative wrapper.
-  // max-height comes from the .idsk-select__dropdown CSS class (--idsk-select-dropdown-max-height).
   Object.assign(dropdown.style, {
     position: 'absolute',
     top: '100%',

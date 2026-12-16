@@ -33,6 +33,7 @@ export interface InputProps
   label?: string;
   subheading?: string;
   required?: boolean;
+  optional?: boolean;
   description?: string;
   disabled?: boolean;
   errorDescription?: string;
@@ -50,7 +51,8 @@ function Input({
   label,
   subheading,
   id,
-  required,
+  required = true,
+  optional = true,
   description,
   disabled,
   errorDescription,
@@ -63,34 +65,40 @@ function Input({
   const hintId = `${inputId}-hint`;
   const errorId = `${inputId}-error`;
 
-  const isError = variant === 'error';
+  // Chybový stav nastane buď cez variant="error", alebo zadaním errorDescription
+  const isError = variant === 'error' || Boolean(errorDescription);
+  const effectiveVariant = isError ? 'error' : variant;
 
-  const ariaDescribedBy = description ? hintId : undefined;
+  const ariaDescribedBy =
+    [props['aria-describedby'], description ? hintId : null].filter(Boolean).join(' ') || undefined;
 
   return (
-    <div className="idsk-input-container">
+    <div className={cn('idsk-input-container', isError && 'idsk-input-container--error')}>
       {label && (
-        <Label.Root htmlFor={inputId} className="idsk-input__label">
-          <span className="idsk-input__label-text">
-            {label}{' '}
-            {required ? (
-              <span className="idsk-input__label-required" aria-hidden={true}>
-                <AsteriskIcon size={7} />
-              </span>
-            ) : (
-              <span className="idsk-input__label-not-required">(nepovinné pole)</span>
-            )}
+        <div className="idsk-input__label">
+          <div className="idsk-input__label-row">
+            <Label.Root htmlFor={inputId} className="idsk-input__label-text">
+              <span>{label}</span>
+              {required ? (
+                <span className="idsk-input__label-required" aria-hidden={true}>
+                  <AsteriskIcon size={8} />
+                </span>
+              ) : (
+                optional && <span className="idsk-input__label-not-required">(nepovinné)</span>
+              )}
+            </Label.Root>
             {tooltip && <Tooltip {...tooltip} />}
-          </span>
+          </div>
 
           {subheading && <span className="idsk-input__subheading">{subheading}</span>}
-        </Label.Root>
+        </div>
       )}
-      <div className={cn('idsk-input__input-wrapper')}>
+
+      <div className="idsk-input__input-wrapper">
         <input
           id={inputId}
           type={type}
-          className={cn(inputVariants({ variant, size, className }))}
+          className={cn(inputVariants({ variant: effectiveVariant, size, className }))}
           ref={ref}
           required={required}
           disabled={disabled}

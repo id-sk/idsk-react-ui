@@ -131,13 +131,13 @@ V aplikácii potom naimportujte štýly (`@id-sk/react/style.css`) a komponenty 
 
 ### Riešenie problémov
 
-| Hláška                                                      | Príčina                                                                                      |
-| ----------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| `EUNSUPPORTEDPROTOCOL: Unsupported URL Type "workspace:"`   | Server má staršiu verziu repa. Stiahnite aktuálny `main`.                                    |
+| Hláška                                                        | Príčina                                                                                      |
+| ------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| `EUNSUPPORTEDPROTOCOL: Unsupported URL Type "workspace:"`     | Server má staršiu verziu repa. Stiahnite aktuálny `main`.                                    |
 | `ERR_PNPM_FETCH_404: @id-sk/react is not in the npm registry` | V `pnpm-workspace.yaml` chýba `linkWorkspacePackages: true`.                                 |
-| `Could not resolve 'vite'`                                  | Rozbitý `node_modules` po prerušenej alebo zmiešanej inštalácii. Zmažte ho a dajte `npm ci`. |
-| `Command failed with exit code 254 … pnpm.mjs install`      | Spustený koreňový `build` cez Turborepo. Použite `build:prod`.                               |
-| `Unknown project config "only-built-dependencies"`          | Neškodné varovanie — je to nastavenie pre pnpm v `.npmrc`, npm ho ignoruje.                  |
+| `Could not resolve 'vite'`                                    | Rozbitý `node_modules` po prerušenej alebo zmiešanej inštalácii. Zmažte ho a dajte `npm ci`. |
+| `Command failed with exit code 254 … pnpm.mjs install`        | Spustený koreňový `build` cez Turborepo. Použite `build:prod`.                               |
+| `Unknown project config "only-built-dependencies"`            | Neškodné varovanie — je to nastavenie pre pnpm v `.npmrc`, npm ho ignoruje.                  |
 
 ## 📜 Dostupné skripty
 

@@ -46,6 +46,7 @@ export interface SelectProps extends VariantProps<typeof selectVariants> {
   label?: string;
   labelDescription?: string;
   required?: boolean;
+  optional?: boolean;
   disabled?: boolean;
   inputDescription?: string;
   errorDescription?: string;
@@ -72,7 +73,8 @@ function Select({
   label,
   labelDescription,
   id,
-  required,
+  required = true,
+  optional = true,
   inputDescription,
   disabled,
   errorDescription,
@@ -101,7 +103,9 @@ function Select({
   const hintId = `${selectId}-hint`;
   const errorId = `${selectId}-error`;
 
-  const isError = variant === 'error';
+  // Chybový stav nastane cez variant="error" alebo zadaním errorDescription
+  const isError = variant === 'error' || Boolean(errorDescription);
+  const effectiveVariant = isError ? 'error' : variant;
   const isControlled = value !== undefined;
 
   const [uncontrolledIsEmpty, setUncontrolledIsEmpty] = useState(
@@ -123,24 +127,26 @@ function Select({
   const ariaDescribedBy = inputDescription ? hintId : undefined;
 
   return (
-    <div className="idsk-select-container">
+    <div className={cn('idsk-select-container', isError && 'idsk-select-container--error')}>
       {label && (
-        <Label.Root htmlFor={selectId} className="idsk-select__label">
-          <span className="idsk-select__label-text">
-            {label}{' '}
-            {required ? (
-              <span className="idsk-select__label-required" aria-hidden={true}>
-                <AsteriskIcon size={7} />
-              </span>
-            ) : (
-              <span className="idsk-select__label-not-required">(nepovinné pole)</span>
-            )}
+        <div className="idsk-select__label">
+          <div className="idsk-select__label-row">
+            <Label.Root htmlFor={selectId} className="idsk-select__label-text">
+              <span>{label}</span>
+              {required ? (
+                <span className="idsk-select__label-required" aria-hidden={true}>
+                  <AsteriskIcon size={8} />
+                </span>
+              ) : (
+                optional && <span className="idsk-select__label-not-required">(nepovinné)</span>
+              )}
+            </Label.Root>
             {tooltip && <Tooltip {...tooltip} />}
-          </span>
+          </div>
           {labelDescription && (
             <span className="idsk-select__label-description">{labelDescription}</span>
           )}
-        </Label.Root>
+        </div>
       )}
 
       <div className="idsk-select__wrapper">
@@ -159,7 +165,7 @@ function Select({
             id={selectId}
             ref={ref}
             className={cn(
-              selectVariants({ variant, size }),
+              selectVariants({ variant: effectiveVariant, size }),
               isValueEmpty && 'idsk-select--empty',
               className,
             )}
@@ -189,8 +195,8 @@ function Select({
               className="idsk-select__dropdown"
               position="popper"
               side="bottom"
-              avoidCollisions={false}
               sideOffset={5}
+              collisionPadding={8}
             >
               <RadixSelect.Viewport className="idsk-select__dropdown-viewport">
                 {groups

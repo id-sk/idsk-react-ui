@@ -29,7 +29,7 @@ const meta = {
     },
     disabled: {
       control: 'boolean',
-      description: 'Či je pole zakázané (disabled)',
+      description: 'Či je pole neaktívne (disabled)',
     },
     description: {
       control: 'text',
@@ -78,7 +78,7 @@ const desktopDecorator: Story['decorators'] = [
 ];
 
 /**
- * Povinné / nepovinné pole — hviezdička vs. "(nepovinné pole)"
+ * Povinné / nepovinné— hviezdička vs. "(nepovinné)"
  */
 export const Required: Story = {
   name: 'Povinné',
@@ -106,7 +106,7 @@ export const Optional: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Nepovinné pole zobrazuje text "(nepovinné pole)".',
+        story: 'Nepovinné pole zobrazuje text "(nepovinné)".',
       },
     },
   },
@@ -200,10 +200,10 @@ export const Error: Story = {
 };
 
 /**
- * Zakázané (disabled) pole
+ * Neaktívne (disabled) pole
  */
 export const Disabled: Story = {
-  name: 'Zakázané (disabled)',
+  name: 'Neaktívne (disabled)',
   args: {
     label: 'Názov textového poľa',
     placeholder: 'Napr. Placeholder',

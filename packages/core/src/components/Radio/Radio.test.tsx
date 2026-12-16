@@ -6,19 +6,19 @@ describe('Radio', () => {
   describe('structure and semantics', () => {
     it('renders with type="radio"', () => {
       render(<Radio label="Jablko" name="fruit" />);
-      expect(screen.getByLabelText('Jablko')).toHaveAttribute('type', 'radio');
+      expect(screen.getByRole('radio', { name: 'Jablko' })).toHaveAttribute('type', 'radio');
     });
 
     it('links label via for/id attributes', () => {
       render(<Radio label="Jablko" name="fruit" id="r-apple" />);
-      const input = screen.getByLabelText('Jablko');
+      const input = screen.getByRole('radio', { name: 'Jablko' });
       expect(input).toHaveAttribute('id', 'r-apple');
       expect(screen.getByText('Jablko').closest('label')).toHaveAttribute('for', 'r-apple');
     });
 
     it('auto-generates unique id and links label when no id provided', () => {
       render(<Radio label="Jablko" name="fruit" />);
-      const input = screen.getByLabelText('Jablko');
+      const input = screen.getByRole('radio', { name: 'Jablko' });
       const inputId = input.getAttribute('id');
       expect(inputId).toBeTruthy();
       expect(screen.getByText('Jablko').closest('label')).toHaveAttribute('for', inputId!);
@@ -26,7 +26,7 @@ describe('Radio', () => {
 
     it('passes name attribute to input', () => {
       render(<Radio label="Jablko" name="fruit" />);
-      expect(screen.getByLabelText('Jablko')).toHaveAttribute('name', 'fruit');
+      expect(screen.getByRole('radio', { name: 'Jablko' })).toHaveAttribute('name', 'fruit');
     });
 
     it('all radios in a group share the same name attribute', () => {
@@ -57,7 +57,7 @@ describe('Radio', () => {
   describe('hint', () => {
     it('renders hint text linked via aria-describedby', () => {
       render(<Radio label="Jablko" name="fruit" hint="Sladké červené ovocie" id="r1" />);
-      const input = screen.getByLabelText('Jablko');
+      const input = screen.getByRole('radio', { name: 'Jablko' });
       const hint = screen.getByText('Sladké červené ovocie');
       expect(hint).toHaveAttribute('id', 'r1-hint');
       expect(input).toHaveAttribute('aria-describedby', 'r1-hint');
@@ -67,7 +67,7 @@ describe('Radio', () => {
   describe('error state', () => {
     it('links error message via aria-errormessage and sets aria-invalid', () => {
       render(<Radio label="Jablko" name="fruit" errorMessage="Prosím vyberte" id="r1" />);
-      const input = screen.getByLabelText('Jablko');
+      const input = screen.getByRole('radio', { name: 'Jablko' });
       const error = screen.getByText('Prosím vyberte');
       expect(error).toHaveAttribute('id', 'r1-error');
       expect(input).toHaveAttribute('aria-errormessage', 'r1-error');
@@ -78,7 +78,7 @@ describe('Radio', () => {
       render(
         <Radio label="Jablko" name="fruit" hint="Nápoveda" errorMessage="Chyba výberu" id="r1" />,
       );
-      const input = screen.getByLabelText('Jablko');
+      const input = screen.getByRole('radio', { name: 'Jablko' });
       expect(input).toHaveAttribute('aria-describedby', 'r1-hint');
       expect(input).toHaveAttribute('aria-errormessage', 'r1-error');
     });
@@ -87,7 +87,7 @@ describe('Radio', () => {
   describe('required state', () => {
     it('sets required attribute on input', () => {
       render(<Radio label="Jablko" name="fruit" required />);
-      expect(screen.getByLabelText(/Jablko/)).toBeRequired();
+      expect(screen.getByRole('radio', { name: 'Jablko' })).toBeRequired();
     });
 
     it('shows aria-hidden asterisk in label', () => {
@@ -101,12 +101,12 @@ describe('Radio', () => {
   describe('disabled state', () => {
     it('is disabled when disabled prop is passed', () => {
       render(<Radio label="Jablko" name="fruit" disabled />);
-      expect(screen.getByLabelText('Jablko')).toBeDisabled();
+      expect(screen.getByRole('radio', { name: 'Jablko' })).toBeDisabled();
     });
 
     it('is not disabled by default', () => {
       render(<Radio label="Jablko" name="fruit" />);
-      expect(screen.getByLabelText('Jablko')).not.toBeDisabled();
+      expect(screen.getByRole('radio', { name: 'Jablko' })).not.toBeDisabled();
     });
   });
 

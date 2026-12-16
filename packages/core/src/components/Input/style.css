@@ -5,6 +5,10 @@
     @apply flex w-full max-w-[610px] flex-col gap-y-(--spacing-space-1);
   }
 
+  .idsk-input-container--error {
+    @apply border-l-[5px] border-solid border-border-error pl-5;
+  }
+
   .idsk-input__input-wrapper {
     @apply relative flex w-full;
 
@@ -29,20 +33,20 @@
     @apply flex w-full flex-col;
   }
 
+  .idsk-input__label-row {
+    @apply flex items-center gap-x-space-1;
+  }
+
   .idsk-input__label-text {
-    @apply flex items-center gap-x-space-1 idsk-text-main-body;
+    @apply flex cursor-pointer items-baseline gap-x-space-1 idsk-text-main-body;
   }
 
   .idsk-input__label-required {
-    @apply flex h-6 items-start gap-x-1 text-text-error;
+    @apply inline-flex h-6 items-start self-start text-text-error;
   }
 
   .idsk-input__label-not-required {
-    @apply idsk-text-main-body-1 text-text-secondary;
-  }
-
-  .idsk-input__label-required-text {
-    @apply idsk-text-hint text-text-error;
+    @apply text-base leading-6 font-normal text-text-secondary;
   }
 
   .idsk-input__subheading,
@@ -51,16 +55,15 @@
   }
 
   .idsk-input--error {
-    @apply border-border-error;
+    @apply border-border-error pr-10;
   }
 
   .idsk-input__input-wrapper__error-icon {
-    @apply absolute top-1/2 right-space-3 flex -translate-y-1/2;
-    @apply text-text-error;
+    @apply pointer-events-none absolute top-1/2 right-space-3 flex -translate-y-1/2 text-text-error;
   }
 
   .idsk-input__error-description {
-    @apply idsk-text-hint text-text-error;
+    @apply mt-space-1 block idsk-text-main-body text-text-error;
   }
 
   .idsk-input--sm {

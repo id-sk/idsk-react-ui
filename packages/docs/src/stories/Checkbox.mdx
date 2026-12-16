@@ -39,11 +39,32 @@ import { Checkbox, CheckboxGroup } from '@id-sk/react';
   hint="Prečítajte si podmienky pred odoslaním."
 />
 
+// Nepovinný checkbox
+<Checkbox
+  label="Chcem dostávať novinky"
+/>
+
+// Checkbox s chybou
+<Checkbox
+  label="Súhlasím s podmienkami"
+  errorMessage="Potvrďte súhlas s podmienkami."
+/>
+
 // Skupina checkboxov
 <CheckboxGroup legend="Obľúbené ovocie" hint="Vyberte aspoň jednu možnosť">
   <Checkbox label="Jablko" name="fruit" value="apple" />
   <Checkbox label="Banán" name="fruit" value="banana" />
   <Checkbox label="Pomaranč" name="fruit" value="orange" />
+</CheckboxGroup>
+
+// Skupina s chybou
+<CheckboxGroup
+  legend="Obľúbené ovocie"
+  required
+  errorMessage="Vyberte aspoň jednu možnosť."
+>
+  <Checkbox label="Jablko" />
+  <Checkbox label="Banán" />
 </CheckboxGroup>
 ```
 

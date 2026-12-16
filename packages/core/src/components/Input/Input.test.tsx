@@ -65,13 +65,13 @@ describe('Input', () => {
       expect(screen.getByRole('textbox')).toBeRequired();
     });
 
-    it('optional: renders "(nepovinné pole)" text', () => {
-      render(<Input label="Meno" />);
-      expect(screen.getByText('(nepovinné pole)')).toBeInTheDocument();
+    it('optional: renders "(nepovinné)" text', () => {
+      render(<Input label="Meno" required={false} />);
+      expect(screen.getByText('(nepovinné)')).toBeInTheDocument();
     });
 
     it('optional: input does not have required attribute', () => {
-      render(<Input label="Meno" />);
+      render(<Input label="Meno" required={false} />);
       expect(screen.getByRole('textbox')).not.toBeRequired();
     });
   });
@@ -139,9 +139,13 @@ describe('Input', () => {
       expect(screen.getByText('Pole je povinné')).toBeInTheDocument();
     });
 
-    it('errorDescription not rendered in default state', () => {
-      render(<Input errorDescription="hidden" />);
-      expect(screen.queryByText('hidden')).toBeNull();
+    it('errorDescription alone switches the input into error state', () => {
+      render(<Input errorDescription="Pole je povinné" id="meno" />);
+      const input = screen.getByRole('textbox');
+      expect(screen.getByText('Pole je povinné')).toBeInTheDocument();
+      expect(input).toHaveClass('idsk-input--error');
+      expect(input).toHaveAttribute('aria-invalid', 'true');
+      expect(input).toHaveAttribute('aria-errormessage', 'meno-error');
     });
 
     it('input has aria-errormessage referencing error span id', () => {
@@ -168,6 +172,15 @@ describe('Input', () => {
       const errorSpan = document.querySelector('.idsk-input__error-description') as HTMLElement;
       expect(input).toHaveAttribute('aria-describedby', hintSpan.id);
       expect(input).toHaveAttribute('aria-errormessage', errorSpan.id);
+    });
+    it('spojí externý aria-describedby s vlastným popisom', () => {
+      render(<Input label="Meno" id="meno" description="Napr. Jana" aria-describedby="externe" />);
+      expect(screen.getByRole('textbox')).toHaveAttribute('aria-describedby', 'externe meno-hint');
+    });
+
+    it('zachová externý aria-describedby, keď nie je description', () => {
+      render(<Input label="Meno" aria-describedby="externe" />);
+      expect(screen.getByRole('textbox')).toHaveAttribute('aria-describedby', 'externe');
     });
   });
 
