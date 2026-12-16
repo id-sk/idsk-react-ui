@@ -77,10 +77,11 @@
 
   /* ------------------------------------------------------------------ */
   .idsk-select__dropdown {
-    @apply z-50 overflow-hidden rounded-rounding-1 border-2 border-border-subtle bg-surface-default;
+    @apply overflow-hidden rounded-rounding-1 border-2 border-border-subtle bg-surface-default;
 
     --idsk-select-dropdown-max-height: 300px;
 
+    z-index: var(--idsk-z-dropdown, 300);
     width: var(--radix-select-trigger-width, 100%);
     max-height: var(
       --radix-select-content-available-height,

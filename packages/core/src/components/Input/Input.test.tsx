@@ -173,6 +173,15 @@ describe('Input', () => {
       expect(input).toHaveAttribute('aria-describedby', hintSpan.id);
       expect(input).toHaveAttribute('aria-errormessage', errorSpan.id);
     });
+    it('spojí externý aria-describedby s vlastným popisom', () => {
+      render(<Input label="Meno" id="meno" description="Napr. Jana" aria-describedby="externe" />);
+      expect(screen.getByRole('textbox')).toHaveAttribute('aria-describedby', 'externe meno-hint');
+    });
+
+    it('zachová externý aria-describedby, keď nie je description', () => {
+      render(<Input label="Meno" aria-describedby="externe" />);
+      expect(screen.getByRole('textbox')).toHaveAttribute('aria-describedby', 'externe');
+    });
   });
 
   describe('Disabled State', () => {

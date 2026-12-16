@@ -14,8 +14,9 @@
   }
 
   .idsk-language-picker__dropdown {
-    @apply z-50 overflow-y-auto rounded-rounding-1 border-2 border-border-subtle bg-surface-default;
+    @apply overflow-y-auto rounded-rounding-1 border-2 border-border-subtle bg-surface-default;
 
+    z-index: var(--idsk-z-dropdown, 300);
     min-width: var(--radix-popper-anchor-width, 10rem);
     max-height: var(--radix-dropdown-menu-content-available-height, 20rem);
     box-shadow: var(--idsk-shadow-middle);

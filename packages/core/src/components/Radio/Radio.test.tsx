@@ -11,7 +11,7 @@ describe('Radio', () => {
 
     it('links label via for/id attributes', () => {
       render(<Radio label="Jablko" name="fruit" id="r-apple" />);
-      const input = screen.getByRole('radio', { name: 'Jablko'});
+      const input = screen.getByRole('radio', { name: 'Jablko' });
       expect(input).toHaveAttribute('id', 'r-apple');
       expect(screen.getByText('Jablko').closest('label')).toHaveAttribute('for', 'r-apple');
     });

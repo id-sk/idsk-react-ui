@@ -36,12 +36,7 @@ export default defineConfig(({ mode }) => {
         dts({
           tsconfigPath: './tsconfig.json',
           entryRoot: 'src',
-          exclude: [
-            '**/*.test.tsx',
-            '**/*.test.ts',
-            '**/*.stories.tsx',
-            '**/playwright/**',
-          ],
+          exclude: ['**/*.test.tsx', '**/*.test.ts', '**/*.stories.tsx', '**/playwright/**'],
         }),
     ],
     test: {

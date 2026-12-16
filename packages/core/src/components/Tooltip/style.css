@@ -37,7 +37,7 @@
     @apply p-5;
     @apply idsk-text-main-body-1;
     @apply shadow-middle;
-    @apply z-50;
+    @apply z-201;
 
     box-sizing: border-box;
     max-width: min(400px, var(--radix-popper-available-width));

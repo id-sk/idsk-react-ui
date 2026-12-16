@@ -52,7 +52,7 @@
   /* ─── Dropdown panel ─────────────────────────────────────────────────────── */
 
   .idsk-header-menu-item__panel {
-    @apply z-50 flex w-[249px] flex-col overflow-hidden rounded-(--corner-radius-rounding-s) border-2 border-border-subtle bg-surface-default;
+    @apply z-201 flex w-[249px] flex-col overflow-hidden rounded-(--corner-radius-rounding-s) border-2 border-border-subtle bg-surface-default;
 
     box-shadow: var(--idsk-shadow-middle);
   }

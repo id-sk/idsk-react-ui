@@ -69,7 +69,8 @@ function Input({
   const isError = variant === 'error' || Boolean(errorDescription);
   const effectiveVariant = isError ? 'error' : variant;
 
-  const ariaDescribedBy = description ? hintId : undefined;
+  const ariaDescribedBy =
+    [props['aria-describedby'], description ? hintId : null].filter(Boolean).join(' ') || undefined;
 
   return (
     <div className={cn('idsk-input-container', isError && 'idsk-input-container--error')}>

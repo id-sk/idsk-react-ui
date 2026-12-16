@@ -195,8 +195,8 @@ function Select({
               className="idsk-select__dropdown"
               position="popper"
               side="bottom"
-              avoidCollisions={false}
               sideOffset={5}
+              collisionPadding={8}
             >
               <RadixSelect.Viewport className="idsk-select__dropdown-viewport">
                 {groups
